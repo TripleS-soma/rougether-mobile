@@ -71,6 +71,7 @@ it('다운로드 실패 시 이전 홈에 진입하지 않고 재시도에 성�
   await fireEvent.press(await ui.findByText('다시 시도'));
   expect(fetchUpdate).toHaveBeenCalledTimes(1);
   expect(reload).toHaveBeenCalledTimes(1);
+  expect(ui.queryByText('다시 시도')).toBeNull();
   expect(ui.queryByText('홈')).toBeNull();
 });
 

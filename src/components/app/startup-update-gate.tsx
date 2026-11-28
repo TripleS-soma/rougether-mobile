@@ -69,10 +69,9 @@ function IosUpdateGate({ children }: Props) {
       }
       await Updates.reloadAsync();
     } catch {
-      setFailed(true);
-    } finally {
       working.current = false;
       setRetrying(false);
+      setFailed(true);
     }
   }
 
