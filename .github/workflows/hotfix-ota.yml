@@ -86,11 +86,21 @@ jobs:
           done
           exit $fail
 
+      - name: 개인 AWS 전환 번들 검사
+        env:
+          TARGET_PLATFORM: ${{ inputs.platform }}
+          EXPO_PUBLIC_API_URL: https://43.203.93.12/api/v1
+          EXPO_PUBLIC_ASSET_URL: https://d25hfubpdm45t2.cloudfront.net
+        run: |
+          case "$TARGET_PLATFORM" in ios|android) ;; *) exit 1 ;; esac
+          npx --no-install expo export --platform "$TARGET_PLATFORM" --output-dir dist
+          node scripts/verify-personal-release.cjs dist "$TARGET_PLATFORM"
+
       - name: 핫픽스 OTA 발행
         env:
           EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
         run: |
-          eas update --branch "$OTA_CHANNEL" --platform "${{ inputs.platform }}" --environment "$OTA_ENVIRONMENT" \
+          eas update --input-dir dist --skip-bundler --branch "$OTA_CHANNEL" --platform "${{ inputs.platform }}" --environment "$OTA_ENVIRONMENT" \
             --message "hotfix from ${{ github.ref_name }} (${{ github.sha }})" --non-interactive
 
       - name: Sentry 소스맵 업로드
