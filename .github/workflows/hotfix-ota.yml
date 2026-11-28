@@ -19,6 +19,10 @@ name: hotfix-ota
 on:
   workflow_dispatch:
     inputs:
+      publish_personal:
+        description: 검사 후 운영 채널에 발행
+        type: boolean
+        default: false
       channel:
         # 값은 EAS **브랜치** 이름이다. 채널 지도(2026-09-03, release-ops "채널 지도"):
         # dev 채널→dev 브랜치(dev 레인), production 채널→production 브랜치, 그리고
@@ -89,14 +93,14 @@ jobs:
       - name: 개인 AWS 전환 번들 검사
         env:
           TARGET_PLATFORM: ${{ inputs.platform }}
-          EXPO_PUBLIC_API_URL: https://43.203.93.12/api/v1
-          EXPO_PUBLIC_ASSET_URL: https://d25hfubpdm45t2.cloudfront.net
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
         run: |
           case "$TARGET_PLATFORM" in ios|android) ;; *) exit 1 ;; esac
-          npx --no-install expo export --platform "$TARGET_PLATFORM" --output-dir dist
+          eas env:exec "$OTA_ENVIRONMENT" 'EXPO_PUBLIC_API_URL=https://43.203.93.12/api/v1 EXPO_PUBLIC_ASSET_URL=https://d25hfubpdm45t2.cloudfront.net npx --no-install expo export --platform "$TARGET_PLATFORM" --output-dir dist' --non-interactive
           node scripts/verify-personal-release.cjs dist "$TARGET_PLATFORM"
 
       - name: 핫픽스 OTA 발행
+        if: inputs.publish_personal && inputs.channel == 'production'
         env:
           EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
         run: |
@@ -104,7 +108,7 @@ jobs:
             --message "hotfix from ${{ github.ref_name }} (${{ github.sha }})" --non-interactive
 
       - name: Sentry 소스맵 업로드
-        if: env.SENTRY_AUTH_TOKEN != ''
+        if: inputs.publish_personal && inputs.channel == 'production' && env.SENTRY_AUTH_TOKEN != ''
         continue-on-error: true
         # 로컬 bin 강제 (#1026) — eas-deploy·eas-release의 같은 스텝과 동일.
         run: |
