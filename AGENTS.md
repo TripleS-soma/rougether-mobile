@@ -17,7 +17,7 @@
 - `src/hooks/` — `useTokens()`(활성 브랜드 테마), `useTypography()`(선택 폰트가 반영된 타입 스케일 — 컴포넌트 안에서 `const Typography = useTypography()`로 사용), `useFontEmphasis()`(임의 굵기 강조), `useTheme()`(템플릿 라이트/다크 크롬).
 - `src/resources/` — 이미지/에셋 레이어. `assetSource(key)`가 `*_key`를 `<Image>` source로 변환합니다(실제 CDN이 생기기 전까지는 더미 플레이스홀더). `furniture.ts`는 가구 카탈로그입니다.
 - `src/api/` — 비즈니스 API 클라이언트. `API_BASE`(`/api/v1` 접두사, 리스트 응답은 `{ items: [...] }`로 감쌈)에 대해 `apiGet` / `apiGetList` 사용.
-- `src/mocks/` — 컴포넌트 기본 prop용 **픽스처만** 남아 있습니다(`fixtures.ts`). MSW는 제거됐습니다 — **개발 웹/앱은 항상 실서버(`src/config/shared-endpoints.json`의 CloudFront)를 봅니다.** 화면을 웹으로 확인하면 그건 실데이터입니다.
+- `src/mocks/` — 컴포넌트 기본 prop용 **픽스처만** 남아 있습니다(`fixtures.ts`). MSW는 제거됐습니다 — **개발 웹/앱은 항상 실서버(`src/config/shared-endpoints.json`의 API 주소)를 봅니다.** 화면을 웹으로 확인하면 그건 실데이터입니다.
 - `src/dev/registry/` — `/dev` 탭에 표시되는 컴포넌트 갤러리(도메인별 파일 `room.tsx`·`house.tsx`… + `index.ts`).
 
 ## 규칙

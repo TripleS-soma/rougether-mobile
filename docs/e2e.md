@@ -81,10 +81,8 @@ Duo의 인셋은 iOS 27.2 시뮬레이터에서 잰 값입니다(앱 화면에 `
   `WS ` 접두)은 테스트를 실패시킵니다(`e2e/specs/network-guard.e2e.ts`).
 - **고정 응답이 없는 `api/v1` 요청은 테스트를 실패시킵니다.** 서버는 501 `E2E_UNMOCKED`로 답하고,
   테스트 끝에서 그 목록이 비어 있지 않으면 실패합니다.
-- CI의 내보내기에는 로컬과 같은 저장소 `.env`(`EXPO_PUBLIC_API_URL`·`EXPO_PUBLIC_ASSET_URL`)가
-  들어갑니다. 별도 시크릿은 없습니다. `src/api/config.ts`의 기본 주소(CloudFront)로 폴백해도
-  결과가 같습니다 — 가로채기가 호스트를 가리지 않고 `/api/v1` 경로로 판정하기 때문입니다
-  (`e2e/support/api-mock.ts`).
+- CI 웹 번들과 테스트는 `src/config/shared-endpoints.json`의 API와 CDN 주소를 사용합니다.
+  테스트는 API 경로와 이미지 호스트를 가로채 고정 응답을 반환합니다(`e2e/support/api-mock.ts`).
 
 ### 고정 응답을 추가하는 법
 

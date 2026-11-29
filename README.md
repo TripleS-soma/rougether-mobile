@@ -77,7 +77,7 @@ flowchart LR
     Web["웹 앱 (PWA)"]
   end
   subgraph AWS["서버 (rougether-server)"]
-    API["CloudFront → Spring Boot API<br/>/api/v1"]
+    API["서울 Lightsail → Spring Boot API<br/>/api/v1"]
     CDN["CloudFront 에셋 CDN<br/>가구·캐릭터·방 이미지"]
     AI["AI 가구 생성<br/>(전처리·생성 Lambda)"]
   end
@@ -299,7 +299,7 @@ npx --no-install storybook dev -p 6006 --host 127.0.0.1 --no-open
 | `npm run lint`                                                 | `expo lint`                                                                                                                        |
 | `npm run format` / `format:check`                              | Prettier write / check                                                                                                             |
 | `npm test` / `test:watch`                                      | Jest (jest-expo + React Native Testing Library)                                                                                    |
-| `npm run gen:api-types`                                        | 스웨거에서 API 타입 생성                                                                                                           |
+| `npm run gen:api-types`                                        | 로컬 사용자 API의 Swagger에서 타입 생성 (다른 명세는 `npm run gen:api-types -- <URL>`)                                             |
 | `npm run build:characters`                                     | 캐릭터 스프라이트 시트 빌드                                                                                                        |
 | `npx --no-install playwright test -c playwright.e2e.config.ts` | 웹 E2E 화면 크기별 배치 규칙([가이드](docs/e2e.md), 먼저 `npx --no-install expo export --platform web --output-dir web-build/app`) |
 | `node scripts/run-date-boundary.js`                            | spec 날짜 경계 fixture로 실제 요청 생성 검증(단말 시간대 매트릭스)                                                                 |
