@@ -1,44 +1,60 @@
-# **루게더 (Rougether)**
+<div align="center">
 
-[![Expo](https://img.shields.io/badge/Expo-SDK%2055-000020)](https://docs.expo.dev/versions/v55.0.0/)
-[![React Native](https://img.shields.io/badge/React%20Native-0.83-61dafb)](https://reactnative.dev/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6)](https://www.typescriptlang.org/)
-[![App Store](https://img.shields.io/badge/App%20Store-출시-0d96f6)](https://apps.apple.com/app/id6793513720)
-[![Google Play](https://img.shields.io/badge/Google%20Play-출시-34a853)](https://play.google.com/store/apps/details?id=com.triples.rougether)
-[![CI](https://img.shields.io/badge/CI-GitHub%20Actions-success)](.github/workflows/ci.yml)
+<img src="docs/images/hero.jpg" width="720" alt="루게더 대표 그림: 방 안에 나란히 앉은 고양이·강아지·호랑이 캐릭터" />
+
+<h1>루게더 (Rougether)</h1>
+
+<b>친구들과 한 집에 모여 루틴을 지키는 루틴 트래커 + 방 꾸미기 게임</b>
+
+[![App Store](https://img.shields.io/badge/App%20Store-출시-0d96f6?logo=apple&logoColor=white)](https://apps.apple.com/app/id6793513720)
+[![Google Play](https://img.shields.io/badge/Google%20Play-출시-34a853?logo=googleplay&logoColor=white)](https://play.google.com/store/apps/details?id=com.triples.rougether)
+[![웹 앱](https://img.shields.io/badge/웹%20앱-app.rougether.com-8a6d4b)](https://app.rougether.com)
+[![소개 사이트](https://img.shields.io/badge/소개-rougether.com-7fa87f)](https://rougether.com)
+
+</div>
 
 ## 📱 화면
 
 <table>
   <tr>
-    <td align="center"><img src="docs/images/screens/room.jpg" width="200" alt="나의 방 화면: 가구로 꾸민 방과 캐릭터, 아래에 오늘의 할 일 목록" /></td>
-    <td align="center"><img src="docs/images/screens/decor.jpg" width="200" alt="방 꾸미기 화면: 방 위에 가구를 놓고, 아래에서 보유한 가구를 고르는 편집기" /></td>
-    <td align="center"><img src="docs/images/screens/calendar.jpg" width="200" alt="달력 화면: 월 달력과 고른 날짜의 루틴·할 일 목록" /></td>
-    <td align="center"><img src="docs/images/screens/house.jpg" width="200" alt="집 화면: 구성원들의 방이 층마다 놓인 집 그림과 채팅·집 탐색 버튼" /></td>
+    <td align="center"><img src="docs/images/screens/room.jpg" width="160" alt="나의 방 화면: 가구로 꾸민 방과 캐릭터, 아래에 오늘의 할 일 목록" /></td>
+    <td align="center"><img src="docs/images/screens/routines.jpg" width="160" alt="오늘의 할 일 목록: 카테고리와 집별로 묶인 루틴에 완료 표시가 되어 있다" /></td>
+    <td align="center"><img src="docs/images/screens/decor.jpg" width="160" alt="방 꾸미기 화면: 방 위에 가구를 놓고, 아래에서 보유한 가구를 고르는 편집기" /></td>
+    <td align="center"><img src="docs/images/screens/calendar.jpg" width="160" alt="달력 화면: 월 달력과 고른 날짜의 루틴·할 일 목록" /></td>
+    <td align="center"><img src="docs/images/screens/house.jpg" width="160" alt="집 화면: 구성원들의 방이 층마다 놓인 집 그림과 채팅·집 탐색 버튼" /></td>
   </tr>
   <tr>
     <td align="center"><b>나의 방</b><br />루틴을 끝내면 방이 자랍니다</td>
-    <td align="center"><b>방 꾸미기</b><br />뽑은 가구를 직접 배치합니다</td>
+    <td align="center"><b>오늘의 할 일</b><br />카테고리·집별 루틴</td>
+    <td align="center"><b>방 꾸미기</b><br />뽑은 가구를 직접 배치</td>
     <td align="center"><b>달력</b><br />날짜별 루틴과 할 일</td>
     <td align="center"><b>집</b><br />친구들과 한 집에서</td>
   </tr>
 </table>
 
-접었다 펴는 기기와 태블릿, 데스크톱 웹처럼 넓은 화면에서는 좌우 2단으로 창을 다 씁니다.
+**넓은 화면** — 접었다 펴는 기기와 태블릿, 데스크톱 웹에서는 좌우 2단으로 창을 다 씁니다.
 
 <img src="docs/images/screens/wide-house.png" width="720" alt="넓은 화면의 집 탭: 왼쪽에 세로 탭 줄과 집 그림, 오른쪽에 집 레벨·목표·구성원 목록" />
 
-## 📋 프로젝트 개요
+**집 테마 6종** — 같은 구성원과 가구가 테마마다 다른 집에 놓입니다.
 
-**루게더**는 친구들과 한 집에 모여 서로의 하루를 응원하며 루틴을 지키는 **루틴·습관 트래커 + 방 꾸미기 게임**입니다.
-루틴을 끝내면 코인을 받고, 그 코인으로 가구를 뽑아 내 방을 꾸밉니다. 친구·가족과 만든 "집"에서는 서로의 방을 구경하고, 공동 미션으로 집을 함께 키웁니다.
+<img src="docs/design/house-diorama/six-themes-app.png" width="560" alt="집 테마 여섯 가지: 초록 나무집, 저녁빛 벽돌집, 구름 풍선집, 산호 조개집, 버섯 숲집, 밤하늘 천문대" />
+
+## 🔁 어떻게 굴러가나
+
+```mermaid
+flowchart LR
+  A["✅ 루틴 완료"] --> B["🪙 코인"]
+  B --> C["🎁 가구 뽑기"]
+  C --> D["🛋 방 꾸미기"]
+  D --> E["🏠 친구가 구경·응원"]
+  E --> A
+```
 
 AI·SW마에스트로 제17기 프로젝트(팀 tripleS)이며, 이 저장소는 **iOS·Android·웹 앱**입니다. 서버(Spring Boot)와 API·도메인 계약(spec)은 별도 저장소에 있습니다.
 
-- **다운로드**: [App Store](https://apps.apple.com/app/id6793513720) · [Google Play](https://play.google.com/store/apps/details?id=com.triples.rougether) · [웹 앱](https://app.rougether.com)
-- **소개 사이트**: [rougether.com](https://rougether.com)
-
-### 🎯 핵심 특징
+<details>
+<summary><b>🎯 핵심 특징 (글로 읽기)</b></summary>
 
 - **루틴 완료가 눈에 보이는 성장으로**: 루틴·할 일 완료 → 코인 → 가구 뽑기 → 내 방 꾸미기. 성취가 매일 방에 쌓입니다.
 - **지인 기반 공동체**: 친구와 "집"을 만들고, 서로의 방을 구경하고, 응원하고, 공동 미션을 함께 달성합니다.
@@ -47,7 +63,9 @@ AI·SW마에스트로 제17기 프로젝트(팀 tripleS)이며, 이 저장소는
 - **화면 크기에 맞는 배치**: 폰은 한 칸, 펼친 폴더블·태블릿·데스크톱 웹은 좌우 2단입니다. 화면 크기 여섯 가지의 배치 규칙을 웹 E2E로 고정했습니다.
 - **운영 중인 서비스의 릴리스 안전장치**: 네이티브 지문으로 OTA와 빌드를 자동 구분하고, 산출물 검사·실행 스모크·날짜 계약 테스트로 "빌드는 됐는데 안 켜지는" 릴리스를 막습니다.
 
-### 📊 프로젝트 정보
+</details>
+
+## 📊 프로젝트 정보
 
 | 항목      | 내용                                                                           |
 | --------- | ------------------------------------------------------------------------------ |
@@ -57,8 +75,17 @@ AI·SW마에스트로 제17기 프로젝트(팀 tripleS)이며, 이 저장소는
 | 배포      | App Store · Google Play · 웹(GitHub Pages)                                     |
 | 현재 버전 | 1.5.6 (1.5.7 심사 중)                                                          |
 
+```mermaid
+timeline
+  2026.06 : 개발 시작 : 웹 프로토타입을 Expo로 포팅
+  2026.08 : 1.2.0 기기 캘린더 가져오기 : 산출물 검사 체계
+  2026.09 : 1.5.3 홈 위젯 : 한국어·영어 전환 : Storybook 테스트 : Sentry·GA4
+  2026.10 : 피드·가구 거래소 : 버전 게이트
+  2026.11 : 1.5.5 Meta SDK·ATT : expo-release-guard 공개 : 폴더블 2단 배치 : 1.5.7 UIScene
+```
+
 <details>
-<summary><b>📝 주요 이정표</b></summary>
+<summary><b>📝 주요 이정표 (표)</b></summary>
 
 | 시기          | 내용                                                                                                             |
 | ------------- | ---------------------------------------------------------------------------------------------------------------- |
@@ -77,6 +104,30 @@ AI·SW마에스트로 제17기 프로젝트(팀 tripleS)이며, 이 저장소는
 
 ## 🛠 기술 스택
 
+<p>
+  <img src="https://img.shields.io/badge/Expo%20SDK%2055-000020?logo=expo&logoColor=white" alt="Expo SDK 55" />
+  <img src="https://img.shields.io/badge/React%20Native%200.83-20232a?logo=react&logoColor=61dafb" alt="React Native 0.83" />
+  <img src="https://img.shields.io/badge/React%2019-20232a?logo=react&logoColor=61dafb" alt="React 19" />
+  <img src="https://img.shields.io/badge/TypeScript%20strict-3178c6?logo=typescript&logoColor=white" alt="TypeScript strict" />
+  <img src="https://img.shields.io/badge/Expo%20Router-000020?logo=expo&logoColor=white" alt="Expo Router" />
+  <img src="https://img.shields.io/badge/TanStack%20Query%205-ff4154?logo=reactquery&logoColor=white" alt="TanStack Query 5" />
+  <img src="https://img.shields.io/badge/Reanimated%204-001a72" alt="Reanimated 4" />
+  <img src="https://img.shields.io/badge/i18next-26a69a?logo=i18next&logoColor=white" alt="i18next" />
+</p>
+<p>
+  <img src="https://img.shields.io/badge/Jest-c21325?logo=jest&logoColor=white" alt="Jest" />
+  <img src="https://img.shields.io/badge/Storybook%2010-ff4785?logo=storybook&logoColor=white" alt="Storybook 10" />
+  <img src="https://img.shields.io/badge/Vitest-6e9f18?logo=vitest&logoColor=white" alt="Vitest" />
+  <img src="https://img.shields.io/badge/Playwright-2ead33?logo=playwright&logoColor=white" alt="Playwright" />
+  <img src="https://img.shields.io/badge/EAS%20Build·Update-000020?logo=expo&logoColor=white" alt="EAS Build와 EAS Update" />
+  <img src="https://img.shields.io/badge/GitHub%20Actions-2088ff?logo=githubactions&logoColor=white" alt="GitHub Actions" />
+  <img src="https://img.shields.io/badge/Sentry-362d59?logo=sentry&logoColor=white" alt="Sentry" />
+  <img src="https://img.shields.io/badge/GA4-e37400?logo=googleanalytics&logoColor=white" alt="Firebase Analytics GA4" />
+</p>
+
+<details>
+<summary><b>기술별 용도 (표)</b></summary>
+
 | 분류                  | 기술                                                                                | 용도                                                  |
 | --------------------- | ----------------------------------------------------------------------------------- | ----------------------------------------------------- |
 | **앱**                | Expo SDK 55 · React Native 0.83 · React 19.2 · TypeScript(strict)                   | iOS·Android·웹 단일 코드베이스                        |
@@ -90,6 +141,8 @@ AI·SW마에스트로 제17기 프로젝트(팀 tripleS)이며, 이 저장소는
 | **빌드·배포**         | EAS Build · EAS Update(fingerprint 런타임) · GitHub Actions                         | 네이티브 빌드, OTA, CI·릴리스 자동화                  |
 | **릴리스 검사**       | [expo-release-guard](https://github.com/evan7484/expo-release-guard)                | prebuild 산출물(Info.plist·매니페스트·앱 아이콘) 검사 |
 | **서버(별도 저장소)** | Spring Boot 4.1 · Java 25                                                           | REST API, 관리자, 배치, AI 가구 생성 파이프라인       |
+
+</details>
 
 ## 🏗 시스템 아키텍처
 
@@ -153,6 +206,9 @@ flowchart TD
 
 ## 📁 프로젝트 구조
 
+<details>
+<summary><b>폴더별 역할 (표)</b></summary>
+
 | 경로                                                | 역할                                                                                       |
 | --------------------------------------------------- | ------------------------------------------------------------------------------------------ |
 | [`src/app/`](src/app)                               | Expo Router 라우트. `(tabs)/`가 앱 셸, `_layout.tsx`가 루트 Stack, 로그인·초대·위젯 딥링크 |
@@ -170,7 +226,14 @@ flowchart TD
 | [`store/`](store)                                   | 스토어 리스팅 문구의 단일 출처(글자 수·제거된 기능 언급을 테스트로 검사)                   |
 | [`docs/`](docs)                                     | 릴리스 운영, 관측, 디자인 가이드, [포트폴리오 사례](docs/portfolio)                        |
 
+</details>
+
 ## 🔧 주요 기능
+
+화면은 맨 위 [📱 화면](#-화면)에 있습니다.
+
+<details>
+<summary><b>도메인별 기능 (표)</b></summary>
 
 | 도메인         | 기능                                                                                                  |
 | -------------- | ----------------------------------------------------------------------------------------------------- |
@@ -185,7 +248,23 @@ flowchart TD
 | **미니게임**   | 고양이 미니게임과 랭킹                                                                                |
 | **넓은 화면**  | 펼친 폴더블·태블릿·데스크톱 웹의 좌우 2단, 하위 화면을 옆 칸에 열기, 세로 탭 줄(터치 기기)            |
 
+</details>
+
 ## ✅ 품질과 테스트
+
+```mermaid
+flowchart LR
+  PR["PR"] --> J["Jest 4,192개"]
+  PR --> G["위생 가드 14종"]
+  PR --> SB["Storybook 102개"]
+  PR --> E2E["웹 E2E 151개"]
+  PR --> N["산출물 검사"]
+  PR --> R["자동 코드 리뷰"]
+  J & G & SB & E2E & N & R --> M["dev 머지"]
+```
+
+<details>
+<summary><b>층별 규모와 지키는 것 (표)</b></summary>
 
 | 층                        | 규모                      | 지키는 것                                                                                                                              |
 | ------------------------- | ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
@@ -197,6 +276,8 @@ flowchart TD
 | **네이티브 산출물 검사**  | 모든 PR                   | prebuild한 Info.plist·매니페스트 권한·앱 아이콘 등록([expo-release-guard](https://github.com/evan7484/expo-release-guard))             |
 | **Release 실행 스모크**   | `release-smoke` 라벨      | Release 빌드를 시뮬레이터에 설치하고 첫 화면까지 확인                                                                                  |
 | **자동 코드 리뷰**        | 모든 PR                   | spec 저장소를 함께 받아 API·날짜·보상 계약까지 대조                                                                                    |
+
+</details>
 
 위생 가드는 사고나 리뷰 지적이 나올 때마다 규칙으로 굳힌 것입니다. 각 테스트에 계기가 된 이슈 번호가 붙어 있어, 같은 실수가 다시 들어오면 CI가 이유와 함께 막습니다.
 
