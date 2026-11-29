@@ -319,26 +319,6 @@ npx --no-install storybook dev -p 6006 --host 127.0.0.1 --no-open
 
 작성법과 검증 기준은 [Storybook 가이드](docs/storybook.md)에 있습니다.
 
-### 스크립트
-
-| 명령                                                           | 하는 일                                                                                                                            |
-| -------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
-| `npm start`                                                    | Expo dev 서버                                                                                                                      |
-| `npm run ios` / `android` / `web`                              | 플랫폼별 실행                                                                                                                      |
-| `npm run typecheck`                                            | `tsc --noEmit`                                                                                                                     |
-| `npm run lint`                                                 | `expo lint`                                                                                                                        |
-| `npm run format` / `format:check`                              | Prettier write / check                                                                                                             |
-| `npm test` / `test:watch`                                      | Jest (jest-expo + React Native Testing Library)                                                                                    |
-| `npm run gen:api-types`                                        | 스웨거에서 API 타입 생성                                                                                                           |
-| `npm run build:characters`                                     | 캐릭터 스프라이트 시트 빌드                                                                                                        |
-| `npx --no-install playwright test -c playwright.e2e.config.ts` | 웹 E2E 화면 크기별 배치 규칙([가이드](docs/e2e.md), 먼저 `npx --no-install expo export --platform web --output-dir web-build/app`) |
-| `node scripts/run-date-boundary.js`                            | spec 날짜 경계 fixture로 실제 요청 생성 검증(단말 시간대 매트릭스)                                                                 |
-| `python3 scripts/character-art-audit.py`                       | 캐릭터 아트 일관성 감사([스타일 가이드](docs/design/character-style-guide.md))                                                     |
-
-> `node scripts/…`처럼 일부 도구를 npm script로 등록하지 않은 이유: `package.json`의 scripts 한 줄도 런타임 지문을 바꿔 기존 설치본의 OTA를 끊습니다.
-
-커밋 전에 **typecheck · lint · format:check · test** 네 가지를 통과시키세요. [`ci.yml`](.github/workflows/ci.yml)이 모든 PR에서 이 네 가지와 Storybook 검사를 실행합니다.
-
 ## 🤝 기여
 
 **[`AGENTS.md`](AGENTS.md)에 코딩 규칙·브랜치 전략·배포 절차·이슈 관리가 전부 있습니다.** 코드를 건드리기 전에 읽어주세요. 특히:
@@ -348,6 +328,7 @@ npx --no-install storybook dev -p 6006 --host 127.0.0.1 --no-open
 - **`fontWeight`를 스타일에 직접 쓰지 마세요** (커스텀 폰트가 weight별 파일이라 가짜 볼드가 납니다). 굵기는 `useFontEmphasis()`로.
 - UI 문구는 i18n 키로(`ko`가 원문, `en`도 같은 키 필수). 코드·식별자는 영어, 주석은 한국어 허용.
 - 서버 상태는 react-query로, 날짜 문자열은 `todayIso()`·`toKstDate()`로만.
+- 커밋 전에 **typecheck · lint · format:check · test** 네 가지를 통과시키세요. [`ci.yml`](.github/workflows/ci.yml)이 모든 PR에서 이 네 가지와 Storybook 검사를 실행합니다.
 
 ## 📄 라이선스
 
