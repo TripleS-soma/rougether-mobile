@@ -13,7 +13,6 @@ on:
       - 'app.json'
       - 'package.json'
       - 'package-lock.json'
-      - '.env'
       - 'metro.config.js'
       - 'eslint.config.js'
       - 'playwright.e2e.config.ts'
@@ -54,7 +53,7 @@ jobs:
       - name: Lint E2E
         run: npx --no-install eslint e2e playwright.e2e.config.ts
 
-      # 저장소의 .env(EXPO_PUBLIC_API_URL·ASSET_URL)가 번들에 인라인된다. 테스트가 api/v1과
+      # 공용 API·CDN 주소는 src/config/shared-endpoints.json에서 읽는다. 테스트가 api/v1과
       # 바깥 호스트를 전부 가로채므로 주소 값은 결과에 영향이 없다(docs/e2e.md).
       - name: Export web app
         run: npx --no-install expo export --platform web --output-dir web-build/app

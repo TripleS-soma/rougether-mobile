@@ -154,7 +154,7 @@ flowchart LR
     Web["웹 앱 (PWA)"]
   end
   subgraph AWS["서버 (rougether-server)"]
-    API["CloudFront → Spring Boot API<br/>/api/v1"]
+    API["서울 Lightsail → Spring Boot API<br/>/api/v1"]
     CDN["CloudFront 에셋 CDN<br/>가구·캐릭터·방 이미지"]
     AI["AI 가구 생성<br/>(전처리·생성 Lambda)"]
   end
