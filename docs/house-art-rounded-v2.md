@@ -6,7 +6,7 @@
 
 - 프레임 9종: `house/{cloud-balloon|mushroom-forest|coral-lagoon}/frames/rounded-v2-20260907/house-{theme}-{2|4|6}p-frame.webp`
 - 배경 6종: `house/{cloud-balloon|mushroom-forest|coral-aquarium}/backgrounds/rounded-v2-20260907/house-{theme}-background-{day|night}.webp`
-- [CDN manifest](https://d1eazfl0tw7r0v.cloudfront.net/house/releases/rounded-v2-20260907/manifest.json)
+- [CDN manifest](https://d25hfubpdm45t2.cloudfront.net/house/releases/rounded-v2-20260907/manifest.json)
 
 기존 `coverImageKey`는 저장·생성·수정 API에서 그대로 사용합니다. 산호의 표시 프레임 slug는 `coral-lagoon`, 저장 커버와 배경의 canonical theme은 `coral-aquarium`입니다. 공개 선택지를 추가하거나 기존 집 데이터를 변경하지 않습니다.
 
