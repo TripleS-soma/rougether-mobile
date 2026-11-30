@@ -16,6 +16,8 @@ const ROOM_IMAGE_KEY = 'rougether.widget.room-image.v1';
 const THEME_KEY = 'rougether.widget.theme.v1';
 /** 마지막 실제 접속(포그라운드) 시각 ISO (#1122) — 위젯이 미접속 일수를 센다. */
 const LAST_ACTIVE_KEY = 'rougether.widget.last-active.v1';
+/** 위젯에서 완료한 시각 ISO (#1836) — 떠 있던 앱이 돌아올 때 이 표시를 보고 다시 받는다. */
+const WIDGET_COMPLETED_KEY = 'rougether.widget.completed-at.v1';
 
 /** iOS 위젯 App Group (#606) — SwiftUI 위젯이 이 suite의 UserDefaults를 읽는다. */
 const IOS_APP_GROUP = 'group.com.triples.rougether';
@@ -72,7 +74,13 @@ function removeFromIosWidgets(key: string) {
  */
 export async function clearWidgetData(): Promise<void> {
   try {
-    await AsyncStorage.multiRemove([SUMMARY_KEY, ROOM_IMAGE_KEY, THEME_KEY, LAST_ACTIVE_KEY]);
+    await AsyncStorage.multiRemove([
+      SUMMARY_KEY,
+      ROOM_IMAGE_KEY,
+      THEME_KEY,
+      LAST_ACTIVE_KEY,
+      WIDGET_COMPLETED_KEY,
+    ]);
   } catch {
     // App Group 정리는 그대로 시도한다 — 눈에 보이는 쪽이 그쪽이다.
   }
@@ -82,12 +90,19 @@ export async function clearWidgetData(): Promise<void> {
   removeFromIosWidgets(IOS_LAST_ACTIVE_KEY);
 }
 
+export type WidgetSummaryItem = { id: string; title: string };
+
 export type WidgetSummary = {
   done: number;
   total: number;
   streak: number;
   /** 미완료 루틴 제목 앞 3개 — 오늘 리스트 위젯의 행. */
   remaining: string[];
+  /**
+   * `remaining`과 같은 줄의 앱 id("r12"·"t12", #1836) — 위젯에서 바로 완료할 때 쓴다.
+   * iOS 위젯(Swift)은 아직 읽지 않는다. 구버전 저장값엔 없다 → 줄을 눌러도 앱만 열린다.
+   */
+  remainingItems?: WidgetSummaryItem[];
   /** 요약이 가리키는 날짜(기기 로컬 "YYYY-MM-DD", #1122) — 자정이 지난 요약으로 "다 했다"고 우기지 않게. 구버전 저장값엔 없다. */
   date?: string;
   /**
@@ -110,15 +125,31 @@ export function buildWidgetSummary(
   todayIso: string,
 ): WidgetSummary {
   const isDone = (r: Routine) => (completions[r.id] ?? []).includes(todayIso);
+  const remaining = scheduled.filter((r) => !isDone(r)).slice(0, 3);
   return {
     done: scheduled.filter(isDone).length,
     total: scheduled.length,
     streak,
     date: todayIso,
-    remaining: scheduled
-      .filter((r) => !isDone(r))
-      .slice(0, 3)
-      .map((r) => r.title),
+    remaining: remaining.map((r) => r.title),
+    remainingItems: remaining.map((r) => ({ id: r.id, title: r.title })),
+  };
+}
+
+/**
+ * 위젯에서 한 줄을 완료한 뒤의 요약 (#1836) — 그 줄을 빼고 완료 수를 올린다. 앱이 다음에
+ * 켜지면 서버 값으로 요약을 다시 쓰므로, 여기서는 눈에 보이는 숫자만 맞춘다.
+ * 요약에 없는 id면 그대로 돌려준다(두 번 눌림).
+ */
+export function completeWidgetSummaryItem(summary: WidgetSummary, id: string): WidgetSummary {
+  const items = summary.remainingItems ?? [];
+  if (!items.some((item) => item.id === id)) return summary;
+  const left = items.filter((item) => item.id !== id);
+  return {
+    ...summary,
+    done: Math.min(summary.total, summary.done + 1),
+    remaining: left.map((item) => item.title),
+    remainingItems: left,
   };
 }
 
@@ -201,5 +232,26 @@ export async function loadWidgetLastActive(): Promise<string | null> {
     return await AsyncStorage.getItem(LAST_ACTIVE_KEY);
   } catch {
     return null;
+  }
+}
+
+/** 위젯에서 완료했다는 표시 (#1836) — 앱이 포그라운드로 올 때 읽고 지운다. */
+export async function markWidgetCompletion(at: string): Promise<void> {
+  try {
+    await AsyncStorage.setItem(WIDGET_COMPLETED_KEY, at);
+  } catch {
+    // 표시가 없어도 앱을 새로 켜면 서버 값으로 맞는다.
+  }
+}
+
+/** 표시가 있으면 지우고 true — 앱이 완료 기록을 다시 받아야 한다는 뜻. */
+export async function takeWidgetCompletion(): Promise<boolean> {
+  try {
+    const at = await AsyncStorage.getItem(WIDGET_COMPLETED_KEY);
+    if (!at) return false;
+    await AsyncStorage.removeItem(WIDGET_COMPLETED_KEY);
+    return true;
+  } catch {
+    return false;
   }
 }

@@ -132,3 +132,53 @@ describe('TodayListWidget 표정 문구', () => {
     );
   });
 });
+
+// 위젯에서 바로 완료 (#1836)
+describe('TodayListWidget 줄 탭', () => {
+  type ClickNode = { props?: { clickAction?: string; clickActionData?: { id?: string } } };
+  const rowFor = (tree: unknown, id: string) =>
+    walk(tree, (n) => (n as ClickNode).props?.clickActionData?.id === id) as ClickNode | null;
+
+  it('id가 있는 줄은 완료 동작을 단다', () => {
+    const tree = TodayListWidget({
+      summary: {
+        done: 0,
+        total: 2,
+        streak: 0,
+        remaining: ['물', '독서'],
+        remainingItems: [
+          { id: 'r1', title: '물' },
+          { id: 't2', title: '독서' },
+        ],
+      },
+      dark: false,
+    });
+    expect(rowFor(tree, 'r1')?.props?.clickAction).toBe('COMPLETE_ITEM');
+    expect(rowFor(tree, 't2')?.props?.clickAction).toBe('COMPLETE_ITEM');
+  });
+
+  it('id가 없는 구버전 요약은 줄에 동작을 달지 않는다 — 껍데기의 앱 열기를 따른다', () => {
+    const tree = TodayListWidget({
+      summary: { done: 0, total: 1, streak: 0, remaining: ['물'] },
+      dark: false,
+    });
+    expect(walk(tree, (n) => (n as ClickNode).props?.clickAction === 'COMPLETE_ITEM')).toBeNull();
+  });
+
+  it('완료 실패 안내는 표정 문구 자리에 경고색으로 뜬다', () => {
+    const tree = TodayListWidget({
+      summary: { done: 0, total: 1, streak: 0, remaining: ['물'] },
+      dark: false,
+      mood: { face: 'worried', message: '아직 1개 남았어요' },
+      notice: '앱을 열어 완료해 주세요',
+    });
+    const text = walk(
+      tree,
+      (n) => (n.props as { text?: string } | undefined)?.text === '앱을 열어 완료해 주세요',
+    );
+    expect(text?.props?.style?.color).toBe(Themes.cozy.warningText);
+    expect(
+      walk(tree, (n) => (n.props as { text?: string } | undefined)?.text === '아직 1개 남았어요'),
+    ).toBeNull();
+  });
+});

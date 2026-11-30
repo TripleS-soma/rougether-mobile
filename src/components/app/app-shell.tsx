@@ -503,7 +503,17 @@ export function AppShell({
     },
   });
   // 홈 위젯 동기화 (#604·#746·#1122) — 요약·다크모드·마지막 접속. 셸과 결합 없음.
-  useWidgetSync({ resolvedScheme, routines, completions, streak });
+  const reloadMyRoom = myRoomData.reload;
+  const reloadAfterWidgetCompletion = useCallback(() => {
+    void reloadMyRoom().catch(() => undefined);
+  }, [reloadMyRoom]);
+  useWidgetSync({
+    resolvedScheme,
+    routines,
+    completions,
+    streak,
+    onWidgetCompletion: reloadAfterWidgetCompletion,
+  });
 
   // 스토어 리뷰 요청 (#1107) — 오늘 예정 루틴이 전부 완료되는 완료 순간에만.
   // 시트·모달 위에 겹치지 않게 탭 루트(나의 방·달력)에서만 띄운다. 오늘 아직 출석 전이면

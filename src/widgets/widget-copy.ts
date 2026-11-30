@@ -29,6 +29,7 @@ export type WidgetCopyKey =
   | 'allDone'
   | 'more'
   | 'roomEmpty'
+  | 'openToComplete'
   | 'streakDays';
 
 export function widgetCopy(
