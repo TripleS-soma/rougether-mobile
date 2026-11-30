@@ -299,9 +299,9 @@ export function DraggableFurniture({
             pointerEvents="none"
             style={[styles.previewBadge, { backgroundColor: t.surface, borderColor: t.border }]}
             testID={`preview-badge-${placement.furnitureId}`}>
-            <Icon name="diamond" size={9} color={t.primary} />
+            {item.gachaOnly ? null : <Icon name="diamond" size={9} color={t.primary} />}
             <Text style={[styles.previewBadgeText, emph('normal'), { color: t.text }]}>
-              {previewPrice}
+              {item.gachaOnly ? tr('roomShop.decor.grid.gachaOnly') : previewPrice}
             </Text>
           </View>
         ) : null}

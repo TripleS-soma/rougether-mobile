@@ -92,7 +92,8 @@
         "previewApplyA11y": "Preview {{name}}",
         "previewPlaceA11y": "Place {{name}} as preview",
         "owned": "Owned",
-        "emptySlot": "No furniture for this spot yet."
+        "emptySlot": "No furniture for this spot yet.",
+        "gachaOnly": "Gacha only"
       },
       "furniture": {
         "moveA11y": "Move {{name}}",
@@ -110,7 +111,9 @@
         "saveWithoutA11y": "Save without previews",
         "saveWithout": "Save without previews",
         "stayA11y": "Keep previewing",
-        "stay": "Keep decorating"
+        "stay": "Keep decorating",
+        "gachaOnly": "Gacha only",
+        "gachaOnlyNote": "Gacha-only items are left out when saving"
       },
       "leave": {
         "title": "Save your changes?",
@@ -125,7 +128,9 @@
         "cancelA11y": "Cancel purchase",
         "confirmA11y": "Confirm purchase",
         "confirm": "Buy"
-      }
+      },
+      "gachaOnly": "Only available from gacha",
+      "surfacePreviewGachaOnly": "{{surface}} gacha only"
     },
     "friendRoom": {
       "defaultName": "Friend",

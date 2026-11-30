@@ -150,4 +150,21 @@ describe('API adapters — shop / gacha', () => {
     ).toBe('items/box.png');
     expect(toGachaMachine({ gachaId: 1, name: '숲속 세이지 뽑기' }).giftBoxKey).toBeUndefined();
   });
+
+  it('가격이 없는 아이템은 뽑기 전용으로 표시한다 — 0원 구매 대상으로 접지 않는다', () => {
+    const cat = toShopCatalogue([
+      { id: 1, name: '오로라 빙하 벽지', categoryCode: 'wallpaper' },
+      { id: 2, name: '무지 벽지', categoryCode: 'wallpaper', priceAmount: 10 },
+      {
+        id: 3,
+        name: '얼음 의자',
+        placementType: 'positioned',
+        defaultSlot: 'bottomLeft',
+        categoryCode: 'furniture',
+      },
+    ] as ItemResponse[]);
+    expect(cat.wallpapers[0]).toMatchObject({ id: '1', price: 0, gachaOnly: true });
+    expect(cat.wallpapers[1].gachaOnly).toBeUndefined();
+    expect(cat.furniture[0]).toMatchObject({ id: '3', gachaOnly: true });
+  });
 });

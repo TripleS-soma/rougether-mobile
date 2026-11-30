@@ -131,3 +131,30 @@ describe('stripPreviews', () => {
     ).toEqual({ items, wallpaperId: flower.id, floorId: 'wood', backgroundId: 'night' });
   });
 });
+
+describe('뽑기 전용 프리뷰', () => {
+  const ice: Wallpaper = {
+    id: 'ice',
+    name: '오로라 빙하 벽지',
+    price: 0,
+    gachaOnly: true,
+    assetKey: 'wallpaper/ice',
+    color: '#CFE4F2',
+  };
+
+  it('표면 프리뷰가 뽑기 전용 표시를 들고 나오고 합계에는 들어가지 않는다', () => {
+    const previews = surfacePreviewsOf(
+      new Set([DEFAULT_WALLPAPER_ID]),
+      { wallpaperId: 'ice', floorId: 'wood', backgroundId: null },
+      initial,
+      { ...catalogs, wallpapers: [...WALLPAPERS, ice] },
+    );
+    expect(previews).toEqual([
+      { kind: 'wallpaper', id: 'ice', name: '오로라 빙하 벽지', price: 0, gachaOnly: true },
+      { kind: 'floor', id: 'wood', name: '원목 마루', price: 300 },
+    ]);
+    const merged = mergePendingPreviews([], previews);
+    expect(merged[0].gachaOnly).toBe(true);
+    expect(previewTotalOf(merged)).toBe(300);
+  });
+});

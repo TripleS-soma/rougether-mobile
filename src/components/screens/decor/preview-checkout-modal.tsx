@@ -10,8 +10,8 @@ import { useT } from '@/i18n';
 export type PreviewCheckoutModalProps = {
   visible: boolean;
   /** 적용 시점에 구매가 필요한 프리뷰 전체 (가구 + 표면류). */
-  previews: { id: string; name: string; price: number }[];
-  /** `previews` 가격 합계. */
+  previews: { id: string; name: string; price: number; gachaOnly?: boolean }[];
+  /** 살 수 있는 `previews`의 가격 합계 (뽑기 전용 제외). */
   total: number;
   diamondBalance: number;
   /** 일괄 구매 진행 중 — 버튼 잠금 + '구매 중...' 라벨. */
@@ -43,6 +43,9 @@ export function PreviewCheckoutModal({
   const t = useTokens();
   const Typography = useTypography();
   const tr = useT();
+  // 뽑기 전용은 살 수 없어 저장에서 빠진다 — 살 게 하나도 없으면 구매 버튼을 숨긴다.
+  const hasGachaOnly = previews.some((pv) => pv.gachaOnly);
+  const hasBuyable = previews.some((pv) => !pv.gachaOnly);
   const buyAllDisabled = buying || !canBuy || diamondBalance < total;
   return (
     <Modal transparent visible={visible} animationType="fade" onRequestClose={onDismiss}>
@@ -57,45 +60,60 @@ export function PreviewCheckoutModal({
                 <Text style={[Typography.body, local.flex, { color: t.text }]} numberOfLines={1}>
                   {pv.name}
                 </Text>
-                <View style={local.priceRow}>
-                  <Icon name="diamond" size={11} color={t.primary} />
-                  <Text style={[Typography.body, { color: t.text }]}>{pv.price}</Text>
-                </View>
+                {pv.gachaOnly ? (
+                  <Text style={[Typography.body, { color: t.textMuted }]}>
+                    {tr('roomShop.decor.checkout.gachaOnly')}
+                  </Text>
+                ) : (
+                  <View style={local.priceRow}>
+                    <Icon name="diamond" size={11} color={t.primary} />
+                    <Text style={[Typography.body, { color: t.text }]}>{pv.price}</Text>
+                  </View>
+                )}
               </View>
             ))}
-            <View style={[local.previewRow, local.previewTotalRow, { borderTopColor: t.border }]}>
-              <Text style={[Typography.body, local.flex, { color: t.textMuted }]}>
-                {tr('roomShop.decor.checkout.total', { balance: diamondBalance })}
-              </Text>
-              <View style={local.priceRow}>
-                <Icon name="diamond" size={11} color={t.primary} />
-                <Text style={[Typography.body, { color: t.text }]}>{total}</Text>
+            {hasBuyable ? (
+              <View style={[local.previewRow, local.previewTotalRow, { borderTopColor: t.border }]}>
+                <Text style={[Typography.body, local.flex, { color: t.textMuted }]}>
+                  {tr('roomShop.decor.checkout.total', { balance: diamondBalance })}
+                </Text>
+                <View style={local.priceRow}>
+                  <Icon name="diamond" size={11} color={t.primary} />
+                  <Text style={[Typography.body, { color: t.text }]}>{total}</Text>
+                </View>
               </View>
-            </View>
+            ) : null}
+            {hasGachaOnly ? (
+              <Text style={[Typography.supporting, { color: t.textMuted }]}>
+                {tr('roomShop.decor.checkout.gachaOnlyNote')}
+              </Text>
+            ) : null}
           </View>
           <View style={styles.leaveBtns}>
-            <Pressable
-              onPress={onBuyAllAndSave}
-              disabled={buyAllDisabled}
-              accessibilityRole="button"
-              accessibilityLabel={tr('roomShop.decor.checkout.buyAllA11y')}
-              accessibilityState={{ disabled: buyAllDisabled }}
-              style={({ pressed }) => [
-                styles.leaveBtn,
-                { backgroundColor: buyAllDisabled ? t.disabledBg : t.primary },
-                pressed && !buyAllDisabled && pressedStyle('fill', t),
-              ]}>
-              <Text
-                style={[Typography.label, { color: buyAllDisabled ? t.textMuted : t.onPrimary }]}>
-                {tr(
-                  buying
-                    ? 'roomShop.decor.checkout.buying'
-                    : diamondBalance < total
-                      ? 'roomShop.decor.checkout.insufficientDiamond'
-                      : 'roomShop.decor.checkout.buyAll',
-                )}
-              </Text>
-            </Pressable>
+            {hasBuyable ? (
+              <Pressable
+                onPress={onBuyAllAndSave}
+                disabled={buyAllDisabled}
+                accessibilityRole="button"
+                accessibilityLabel={tr('roomShop.decor.checkout.buyAllA11y')}
+                accessibilityState={{ disabled: buyAllDisabled }}
+                style={({ pressed }) => [
+                  styles.leaveBtn,
+                  { backgroundColor: buyAllDisabled ? t.disabledBg : t.primary },
+                  pressed && !buyAllDisabled && pressedStyle('fill', t),
+                ]}>
+                <Text
+                  style={[Typography.label, { color: buyAllDisabled ? t.textMuted : t.onPrimary }]}>
+                  {tr(
+                    buying
+                      ? 'roomShop.decor.checkout.buying'
+                      : diamondBalance < total
+                        ? 'roomShop.decor.checkout.insufficientDiamond'
+                        : 'roomShop.decor.checkout.buyAll',
+                  )}
+                </Text>
+              </Pressable>
+            ) : null}
             <Pressable
               onPress={onSaveWithoutPreviews}
               disabled={buying}
@@ -103,10 +121,10 @@ export function PreviewCheckoutModal({
               accessibilityLabel={tr('roomShop.decor.checkout.saveWithoutA11y')}
               style={({ pressed }) => [
                 styles.leaveBtn,
-                { backgroundColor: t.surfaceMuted },
-                pressed && pressedStyle('dim', t),
+                { backgroundColor: hasBuyable ? t.surfaceMuted : t.primary },
+                pressed && pressedStyle(hasBuyable ? 'dim' : 'fill', t),
               ]}>
-              <Text style={[Typography.label, { color: t.text }]}>
+              <Text style={[Typography.label, { color: hasBuyable ? t.text : t.onPrimary }]}>
                 {tr('roomShop.decor.checkout.saveWithout')}
               </Text>
             </Pressable>
