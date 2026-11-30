@@ -31,7 +31,7 @@
 
 `src/resources/house-frame.ts`가 이미지와 영역의 공통 출처다. 상세, 탐색 카드·미리보기, 생성 미리보기, 생성/수정 커버 선택, 프리페치가 같은 resolver를 쓴다. 확대 카메라는 프레임의 실제 크기를 측정하며 정원·화면 크기 변경 또는 폴백 시 초기화한다. 길어진 탐색 미리보기는 스크롤되어 닫기·참여 버튼에 접근할 수 있다.
 
-배포된 [에셋 manifest](https://d1eazfl0tw7r0v.cloudfront.net/house/releases/stacked-v1-20260905/manifest.json)와 로컬 resolver의 이미지 키·비율·방 좌표 30개가 일치하는 것을 별도로 대조했다.
+배포된 [에셋 manifest](https://d25hfubpdm45t2.cloudfront.net/house/releases/stacked-v1-20260905/manifest.json)와 로컬 resolver의 이미지 키·비율·방 좌표 30개가 일치하는 것을 별도로 대조했다.
 
 ## 로컬 확인
 

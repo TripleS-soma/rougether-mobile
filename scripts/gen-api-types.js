@@ -4,7 +4,7 @@
  *
  *   node scripts/gen-api-types.js [specUrl] [outputPath]
  *
- * Defaults to the shared dev server. Requires Node 18+ (global fetch).
+ * Defaults to a locally running user-api. Requires Node 18+ (global fetch).
  */
 const fs = require('fs');
 const path = require('path');
