@@ -81,6 +81,7 @@
       "allDone": "All done! 🎉",
       "more": "+{{count}} more",
       "roomEmpty": "Open the app to hang your room here",
+      "openToComplete": "Open the app to complete",
       "streakDays": "🔥 {{streak}}d"
     }
   }

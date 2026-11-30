@@ -92,7 +92,8 @@
         "previewApplyA11y": "{{name}} 미리 적용",
         "previewPlaceA11y": "{{name}} 미리 배치",
         "owned": "보유",
-        "emptySlot": "이 자리에 놓을 수 있는 가구가 아직 없어요."
+        "emptySlot": "이 자리에 놓을 수 있는 가구가 아직 없어요.",
+        "gachaOnly": "뽑기 전용"
       },
       "furniture": {
         "moveA11y": "{{name}} 옮기기",
@@ -110,7 +111,9 @@
         "saveWithoutA11y": "제외하고 저장",
         "saveWithout": "프리뷰 제외하고 저장",
         "stayA11y": "프리뷰 계속 보기",
-        "stay": "계속 꾸미기"
+        "stay": "계속 꾸미기",
+        "gachaOnly": "뽑기 전용",
+        "gachaOnlyNote": "뽑기 전용은 저장할 때 빠져요"
       },
       "leave": {
         "title": "변경사항을 저장할까요?",
@@ -125,7 +128,9 @@
         "cancelA11y": "구매 취소",
         "confirmA11y": "구매 확인",
         "confirm": "구매"
-      }
+      },
+      "gachaOnly": "뽑기에서만 얻을 수 있어요",
+      "surfacePreviewGachaOnly": "{{surface}} 뽑기 전용"
     },
     "friendRoom": {
       "defaultName": "친구",

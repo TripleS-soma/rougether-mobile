@@ -78,3 +78,27 @@ describe('PreviewCheckoutModal (#501)', () => {
     expect(onSaveWithoutPreviews).not.toHaveBeenCalled();
   });
 });
+
+describe('PreviewCheckoutModal — 뽑기 전용', () => {
+  const gacha = { id: 'wp-ice', name: '오로라 빙하 벽지', price: 0, gachaOnly: true };
+
+  it('뽑기 전용만 있으면 0원 구매 버튼 대신 제외하고 저장만 남는다', async () => {
+    const { getByText, getByLabelText, queryByLabelText, queryByText } = await render(
+      <PreviewCheckoutModal {...base} previews={[gacha]} total={0} diamondBalance={0} />,
+    );
+    expect(getByText('뽑기 전용')).toBeTruthy();
+    expect(getByText('뽑기 전용은 저장할 때 빠져요')).toBeTruthy();
+    expect(queryByLabelText('모두 구매하고 저장')).toBeNull();
+    expect(queryByText('합계 (보유 0)')).toBeNull();
+    expect(getByLabelText('제외하고 저장')).toBeTruthy();
+  });
+
+  it('살 수 있는 것과 섞이면 구매 버튼과 안내가 같이 보인다', async () => {
+    const { getByText, getByLabelText } = await render(
+      <PreviewCheckoutModal {...base} previews={[previews[0], gacha]} total={30} />,
+    );
+    expect(getByText('합계 (보유 100)')).toBeTruthy();
+    expect(getByText('뽑기 전용은 저장할 때 빠져요')).toBeTruthy();
+    expect(getByLabelText('모두 구매하고 저장').props.accessibilityState.disabled).toBe(false);
+  });
+});

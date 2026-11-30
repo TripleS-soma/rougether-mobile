@@ -91,6 +91,8 @@ export type FurnitureItem = {
   category: FurnitureCategory;
   /** Dia price in the shop; gacha-only items are 0. */
   price: number;
+  /** 뽑기 전용 — 서버가 가격을 주지 않는다. 상점에서 살 수 없다. */
+  gachaOnly?: boolean;
   /** Resource key → resolved to an image via assetSource(). */
   assetKey: string;
   /** 새 FREE_V1 배치에만 적용되는 초기 배율. 기존 배치에는 소급하지 않는다. */
@@ -236,6 +238,8 @@ export type Wallpaper = {
   name: string;
   /** Dia price in the shop. */
   price: number;
+  /** 뽑기 전용 — 서버가 가격을 주지 않는다. 상점에서 살 수 없다. */
+  gachaOnly?: boolean;
   assetKey: string;
   /** Fallback room background color while images are dummies. */
   color: string;

@@ -561,6 +561,36 @@ describe('RoomDecorScreen — 프리뷰·구매 (#501)', () => {
     ).toEqual(['bed', 'plant']);
   });
 
+  it('뽑기 전용 프리뷰는 구매를 시도하지 않고, 살 수 있는 것만 사서 저장한다', async () => {
+    const onApply = jest.fn();
+    const onBuy = jest.fn(async () => true);
+    const furniture = FURNITURE_ITEMS.map((f) =>
+      f.id === 'plant' ? { ...f, price: 0, gachaOnly: true } : f,
+    );
+    const { getByLabelText, getByText } = await render(
+      <RoomDecorScreen
+        furniture={furniture}
+        initialItems={items(['bed'])}
+        ownedIds={['bed', 'simple']}
+        diamondBalance={9999}
+        onBuy={onBuy}
+        onApply={onApply}
+      />,
+    );
+
+    await fireEvent.press(getByLabelText('소품 탭'));
+    await fireEvent.press(getByLabelText('초록 식물 미리 배치'));
+    await fireEvent.press(getByLabelText('벽지 탭'));
+    await fireEvent.press(getByLabelText('발자국 패턴 미리 적용'));
+    await fireEvent.press(getByLabelText('적용하기'));
+    expect(getByText('뽑기 전용은 저장할 때 빠져요')).toBeTruthy();
+    await fireEvent.press(getByLabelText('모두 구매하고 저장'));
+
+    await waitFor(() => expect(onApply).toHaveBeenCalled());
+    expect(onBuy.mock.calls).toEqual([['paw']]);
+    expect(lastApply(onApply).map((p) => p.furnitureId)).toEqual(['bed']);
+  });
+
   it('일괄 확인에서 합계가 잔액을 넘으면 모두 구매 버튼이 비활성', async () => {
     const { getByLabelText } = await render(
       <RoomDecorScreen

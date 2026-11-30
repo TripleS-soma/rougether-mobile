@@ -163,6 +163,12 @@ const VALID_SLOTS: FurnitureSlot[] = [
 // Placeholder tints for wallpapers, cycled by index so tiles stay
 // distinguishable until real art exists (the API supplies no room-fill color).
 
+/**
+ * 뽑기 전용 — 서버는 살 수 없는 아이템의 가격(과 구매 재화)을 null로 준다
+ * (`GET /items` 설명). 0으로 접으면 "0원인데 안 사지는" 아이템이 된다.
+ */
+const gachaOnlyFlag = (i: ItemResponse) => (i.priceAmount == null ? { gachaOnly: true } : null);
+
 const isPositioned = (i: ItemResponse) =>
   i.placementType === 'positioned' &&
   !!i.defaultSlot &&
@@ -178,6 +184,7 @@ function toFurnitureItem(item: ItemResponse): FurnitureItem {
     slot: (item.defaultSlot as FurnitureSlot) ?? 'topLeft',
     category: CATEGORY_LABEL[item.categoryCode ?? ''] ?? '장식',
     price: item.priceAmount ?? 0,
+    ...gachaOnlyFlag(item),
     assetKey: item.assetKey ?? '',
     defaultScale: item.defaultScale ?? 1,
     defaultPositionX: item.defaultPositionX ?? undefined,
@@ -192,6 +199,7 @@ function toWallpaper(item: ItemResponse, index = 0): Wallpaper {
     id: String(item.id ?? ''),
     name: stripSetPrefix(item.name),
     price: item.priceAmount ?? 0,
+    ...gachaOnlyFlag(item),
     assetKey: item.assetKey ?? '',
     color: WallpaperTints[index % WallpaperTints.length],
     theme: item.theme?.name,

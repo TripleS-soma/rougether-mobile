@@ -6,7 +6,7 @@
 
 루틴/습관 트래커 + 방 꾸미기 게임. **Expo SDK 55** + React Native 0.83 + Expo Router(파일 기반 라우팅), React 19, TypeScript(strict). **iOS App Store·Google Play(비공개 테스트)에 출시된 앱**입니다 — 화면은 `rougether-prototype` 웹 프로토타입(Figma Make)에서 포팅됐고, 새 컴포넌트는 지금도 Dev 탭 갤러리로 독립 미리보기하며 개발합니다.
 
-프로젝트 개요·스크립트 표·CI는 `README.md`를 참고하세요. 이 문서는 코드를 수정할 때 따라야 할 규칙을 다룹니다.
+프로젝트 개요·CI는 `README.md`를 참고하세요. 이 문서는 코드를 수정할 때 따라야 할 규칙을 다룹니다.
 
 ## 구조
 

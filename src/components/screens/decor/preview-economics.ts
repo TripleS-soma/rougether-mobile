@@ -25,7 +25,20 @@ export const SURFACE_LABEL: Record<SurfaceKind, string> = {
 };
 
 /** 적용 시점에 구매가 필요한 아이템 한 건. */
-export type PreviewItem = { id: string; name: string; price: number };
+export type PreviewItem = {
+  id: string;
+  name: string;
+  price: number;
+  /** 뽑기 전용 — 살 수 없으니 저장할 때 빠진다. */
+  gachaOnly?: boolean;
+};
+
+const previewItemOf = (it: PreviewItem): PreviewItem => ({
+  id: it.id,
+  name: it.name,
+  price: it.price,
+  ...(it.gachaOnly ? { gachaOnly: true } : null),
+});
 export type SurfacePreview = PreviewItem & { kind: SurfaceKind };
 
 /** 표면류 선택값 — 현재값과 진입 시점 값이 같은 모양. */
@@ -59,7 +72,7 @@ export function surfacePreviewsOf(
   const push = (kind: SurfaceKind, id: string | null, init: string | null, arr: Wallpaper[]) => {
     if (!id || id === init || owned.has(id)) return;
     const it = arr.find((w) => w.id === id);
-    if (it) out.push({ kind, id: it.id, name: it.name, price: it.price });
+    if (it) out.push({ kind, ...previewItemOf(it) });
   };
   push('wallpaper', current.wallpaperId, initial.wallpaperId, catalogs.wallpapers);
   push('floor', current.floorId, initial.floorId, catalogs.floors);
@@ -77,7 +90,7 @@ export function furniturePreviewsOf(
     .filter((pl) => !owned.has(pl.furnitureId))
     .map((pl) => furniture.find((f) => f.id === pl.furnitureId))
     .filter((f): f is FurnitureItem => !!f)
-    .map((f) => ({ id: f.id, name: f.name, price: f.price }));
+    .map(previewItemOf);
 }
 
 /** 적용 시점에 구매가 필요한 프리뷰 전체 (가구 + 표면류). */
@@ -85,15 +98,12 @@ export function mergePendingPreviews(
   furniturePreviews: PreviewItem[],
   surfacePreviews: SurfacePreview[],
 ): PreviewItem[] {
-  return [
-    ...furniturePreviews,
-    ...surfacePreviews.map(({ id, name, price }) => ({ id, name, price })),
-  ];
+  return [...furniturePreviews, ...surfacePreviews.map(previewItemOf)];
 }
 
-/** 일괄 구매 합계 (다이아). */
+/** 일괄 구매 합계 (다이아) — 뽑기 전용은 살 수 없으니 세지 않는다. */
 export function previewTotalOf(previews: PreviewItem[]): number {
-  return previews.reduce((sum, i) => sum + i.price, 0);
+  return previews.reduce((sum, i) => (i.gachaOnly ? sum : sum + i.price), 0);
 }
 
 /** 프리뷰를 뺀 저장값 — 표면류는 진입 시점 값으로 복원한다. */

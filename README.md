@@ -1,57 +1,132 @@
-# **루게더 (Rougether)**
+<div align="center">
 
-[![Expo](https://img.shields.io/badge/Expo-SDK%2055-000020)](https://docs.expo.dev/versions/v55.0.0/)
-[![React Native](https://img.shields.io/badge/React%20Native-0.83-61dafb)](https://reactnative.dev/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6)](https://www.typescriptlang.org/)
-[![App Store](https://img.shields.io/badge/App%20Store-출시-0d96f6)](https://apps.apple.com/app/id6793513720)
-[![Google Play](https://img.shields.io/badge/Google%20Play-출시-34a853)](https://play.google.com/store/apps/details?id=com.triples.rougether)
-[![CI](https://img.shields.io/badge/CI-GitHub%20Actions-success)](.github/workflows/ci.yml)
+<img src="docs/images/hero.jpg" width="720" alt="루게더 대표 그림: 방 안에 나란히 앉은 고양이·강아지·호랑이 캐릭터" />
 
-## 📋 프로젝트 개요
+<h1>루게더 (Rougether)</h1>
 
-**루게더**는 친구들과 한 집에 모여 서로의 하루를 응원하며 루틴을 지키는 **루틴·습관 트래커 + 방 꾸미기 게임**입니다.
-루틴을 끝내면 코인을 받고, 그 코인으로 가구를 뽑아 내 방을 꾸밉니다. 친구·가족과 만든 "집"에서는 서로의 방을 구경하고, 공동 미션으로 집을 함께 키웁니다.
+<b>친구들과 한 집에 모여 루틴을 지키는 루틴 트래커 + 방 꾸미기 게임</b>
+
+[![App Store](https://img.shields.io/badge/App%20Store-출시-0d96f6?logo=apple&logoColor=white)](https://apps.apple.com/app/id6793513720)
+[![Google Play](https://img.shields.io/badge/Google%20Play-출시-34a853?logo=googleplay&logoColor=white)](https://play.google.com/store/apps/details?id=com.triples.rougether)
+[![웹 앱](https://img.shields.io/badge/웹%20앱-app.rougether.com-8a6d4b)](https://app.rougether.com)
+[![소개 사이트](https://img.shields.io/badge/소개-rougether.com-7fa87f)](https://rougether.com)
+
+</div>
+
+## 📱 화면
+
+<table>
+  <tr>
+    <td align="center"><img src="docs/images/screens/room.jpg" width="160" alt="나의 방 화면: 가구로 꾸민 방과 캐릭터, 아래에 오늘의 할 일 목록" /></td>
+    <td align="center"><img src="docs/images/screens/routines.jpg" width="160" alt="오늘의 할 일 목록: 카테고리와 집별로 묶인 루틴에 완료 표시가 되어 있다" /></td>
+    <td align="center"><img src="docs/images/screens/decor.jpg" width="160" alt="방 꾸미기 화면: 방 위에 가구를 놓고, 아래에서 보유한 가구를 고르는 편집기" /></td>
+    <td align="center"><img src="docs/images/screens/calendar.jpg" width="160" alt="달력 화면: 월 달력과 고른 날짜의 루틴·할 일 목록" /></td>
+    <td align="center"><img src="docs/images/screens/house.jpg" width="160" alt="집 화면: 구성원들의 방이 층마다 놓인 집 그림과 채팅·집 탐색 버튼" /></td>
+  </tr>
+  <tr>
+    <td align="center"><b>나의 방</b><br />루틴을 끝내면 방이 자랍니다</td>
+    <td align="center"><b>오늘의 할 일</b><br />카테고리·집별 루틴</td>
+    <td align="center"><b>방 꾸미기</b><br />뽑은 가구를 직접 배치</td>
+    <td align="center"><b>달력</b><br />날짜별 루틴과 할 일</td>
+    <td align="center"><b>집</b><br />친구들과 한 집에서</td>
+  </tr>
+</table>
+
+**넓은 화면** — 접었다 펴는 기기와 태블릿, 데스크톱 웹에서는 좌우 2단으로 창을 다 씁니다.
+
+<img src="docs/images/screens/wide-house.png" width="720" alt="넓은 화면의 집 탭: 왼쪽에 세로 탭 줄과 집 그림, 오른쪽에 집 레벨·목표·구성원 목록" />
+
+**집 테마 6종** — 같은 구성원과 가구가 테마마다 다른 집에 놓입니다.
+
+<img src="docs/design/house-diorama/six-themes-app.png" width="560" alt="집 테마 여섯 가지: 초록 나무집, 저녁빛 벽돌집, 구름 풍선집, 산호 조개집, 버섯 숲집, 밤하늘 천문대" />
+
+## 🔁 어떻게 굴러가나
+
+```mermaid
+flowchart LR
+  A["✅ 루틴 완료"] --> B["🪙 코인"]
+  B --> C["🎁 가구 뽑기"]
+  C --> D["🛋 방 꾸미기"]
+  D --> E["🏠 친구가 구경·응원"]
+  E --> A
+```
 
 AI·SW마에스트로 제17기 프로젝트(팀 tripleS)이며, 이 저장소는 **iOS·Android·웹 앱**입니다. 서버(Spring Boot)와 API·도메인 계약(spec)은 별도 저장소에 있습니다.
 
-- **다운로드**: [App Store](https://apps.apple.com/app/id6793513720) · [Google Play](https://play.google.com/store/apps/details?id=com.triples.rougether) · [웹 앱](https://app.rougether.com)
-- **소개 사이트**: [rougether.com](https://rougether.com)
-
-### 🎯 핵심 특징
+<details>
+<summary><b>🎯 핵심 특징 (글로 읽기)</b></summary>
 
 - **루틴 완료가 눈에 보이는 성장으로**: 루틴·할 일 완료 → 코인 → 가구 뽑기 → 내 방 꾸미기. 성취가 매일 방에 쌓입니다.
 - **지인 기반 공동체**: 친구와 "집"을 만들고, 서로의 방을 구경하고, 응원하고, 공동 미션을 함께 달성합니다.
 - **AI 가구 만들기**: 사진 한 장으로 내 방에 놓을 가구를 만들고, 직접 쓰거나 거래소에 올립니다.
 - **하나의 코드로 세 플랫폼**: Expo(React Native)로 iOS·Android·웹을 함께 운영하고, JS 변경은 스토어 심사 없이 OTA로 배포합니다.
+- **화면 크기에 맞는 배치**: 폰은 한 칸, 펼친 폴더블·태블릿·데스크톱 웹은 좌우 2단입니다. 화면 크기 여섯 가지의 배치 규칙을 웹 E2E로 고정했습니다.
 - **운영 중인 서비스의 릴리스 안전장치**: 네이티브 지문으로 OTA와 빌드를 자동 구분하고, 산출물 검사·실행 스모크·날짜 계약 테스트로 "빌드는 됐는데 안 켜지는" 릴리스를 막습니다.
 
-### 📊 프로젝트 정보
+</details>
 
-| 항목      | 내용                                                                         |
-| --------- | ---------------------------------------------------------------------------- |
-| 개발 기간 | 2026.06.26 ~ (운영 중)                                                       |
-| 참여      | 팀 tripleS — 모바일 앱은 최준서가 주로 개발(머지 커밋 제외 1,046개 중 994개) |
-| 규모      | 커밋 1,364개, 머지된 PR 1,050개 (2026-11-09 기준)                            |
-| 배포      | App Store · Google Play · 웹(GitHub Pages)                                   |
-| 현재 버전 | 1.5.5                                                                        |
+## 📊 프로젝트 정보
+
+| 항목      | 내용                                                                           |
+| --------- | ------------------------------------------------------------------------------ |
+| 개발 기간 | 2026.06.26 ~ (운영 중)                                                         |
+| 참여      | 팀 tripleS — 모바일 앱은 최준서가 주로 개발(머지 커밋 제외 1,115개 중 1,034개) |
+| 규모      | 커밋 1,433개, 머지된 PR 1,139개 (2026-11-27 기준)                              |
+| 배포      | App Store · Google Play · 웹(GitHub Pages)                                     |
+| 현재 버전 | 1.5.6 (1.5.7 심사 중)                                                          |
+
+```mermaid
+timeline
+  2026.06 : 개발 시작 : 웹 프로토타입을 Expo로 포팅
+  2026.08 : 1.2.0 기기 캘린더 가져오기 : 산출물 검사 체계
+  2026.09 : 1.5.3 홈 위젯 : 한국어·영어 전환 : Storybook 테스트 : Sentry·GA4
+  2026.10 : 피드·가구 거래소 : 버전 게이트
+  2026.11 : 1.5.5 Meta SDK·ATT : expo-release-guard 공개 : 폴더블 2단 배치 : 1.5.7 UIScene
+```
 
 <details>
-<summary><b>📝 주요 이정표</b></summary>
+<summary><b>📝 주요 이정표 (표)</b></summary>
 
-| 시기       | 내용                                                                                                             |
-| ---------- | ---------------------------------------------------------------------------------------------------------------- |
-| 2026.06.26 | 개발 시작 — 웹 프로토타입(Figma Make)의 화면을 Expo로 포팅                                                       |
-| 2026.08    | 1.2.0 — 기기 캘린더 가져오기. 출시 직전 시작 크래시를 산출물 검사로 막는 체계를 세움                             |
-| 2026.09.16 | 1.5.3 네이티브 윈도우 — 홈 위젯 표정 등                                                                          |
-| 2026.09    | i18n(한국어·영어) 전환, Storybook 테스트 파이프라인, 관측(Sentry·GA4) 정비                                       |
-| 2026.09~10 | 피드·가구 거래소 연동, 버전 게이트(OTA 레인 이탈 설치본 안내)                                                    |
-| 2026.11.04 | 1.5.5 — Meta SDK·ATT(설치 광고 측정), 눌림 피드백                                                                |
-| 2026.11.08 | 릴리스 사전 검사를 오픈소스 CLI [expo-release-guard](https://github.com/evan7484/expo-release-guard)로 분리·배포 |
-| 2026.11.09 | 캐릭터 대기 동작, 캐릭터 스타일 가이드, 뽑기 화면 문구 정리                                                      |
+| 시기          | 내용                                                                                                             |
+| ------------- | ---------------------------------------------------------------------------------------------------------------- |
+| 2026.06.26    | 개발 시작 — 웹 프로토타입(Figma Make)의 화면을 Expo로 포팅                                                       |
+| 2026.08       | 1.2.0 — 기기 캘린더 가져오기. 출시 직전 시작 크래시를 산출물 검사로 막는 체계를 세움                             |
+| 2026.09.16    | 1.5.3 네이티브 윈도우 — 홈 위젯 표정 등                                                                          |
+| 2026.09       | i18n(한국어·영어) 전환, Storybook 테스트 파이프라인, 관측(Sentry·GA4) 정비                                       |
+| 2026.09~10    | 피드·가구 거래소 연동, 버전 게이트(OTA 레인 이탈 설치본 안내)                                                    |
+| 2026.11.04    | 1.5.5 — Meta SDK·ATT(설치 광고 측정), 눌림 피드백                                                                |
+| 2026.11.08    | 릴리스 사전 검사를 오픈소스 CLI [expo-release-guard](https://github.com/evan7484/expo-release-guard)로 분리·배포 |
+| 2026.11.09    | 캐릭터 대기 동작, 캐릭터 스타일 가이드, 뽑기 화면 문구 정리                                                      |
+| 2026.11.20~25 | 접었다 펴는 기기 대응 — 웹 E2E(6개 화면 크기)로 배치 규칙을 잠그고, 넓은 화면을 좌우 2단으로                     |
+| 2026.11.25    | 1.5.7 — 아이폰 Duo 전체 화면을 위한 UIScene 생명주기 채택, Xcode 27 빌드                                         |
 
 </details>
 
 ## 🛠 기술 스택
+
+<p>
+  <img src="https://img.shields.io/badge/Expo%20SDK%2055-000020?logo=expo&logoColor=white" alt="Expo SDK 55" />
+  <img src="https://img.shields.io/badge/React%20Native%200.83-20232a?logo=react&logoColor=61dafb" alt="React Native 0.83" />
+  <img src="https://img.shields.io/badge/React%2019-20232a?logo=react&logoColor=61dafb" alt="React 19" />
+  <img src="https://img.shields.io/badge/TypeScript%20strict-3178c6?logo=typescript&logoColor=white" alt="TypeScript strict" />
+  <img src="https://img.shields.io/badge/Expo%20Router-000020?logo=expo&logoColor=white" alt="Expo Router" />
+  <img src="https://img.shields.io/badge/TanStack%20Query%205-ff4154?logo=reactquery&logoColor=white" alt="TanStack Query 5" />
+  <img src="https://img.shields.io/badge/Reanimated%204-001a72" alt="Reanimated 4" />
+  <img src="https://img.shields.io/badge/i18next-26a69a?logo=i18next&logoColor=white" alt="i18next" />
+</p>
+<p>
+  <img src="https://img.shields.io/badge/Jest-c21325?logo=jest&logoColor=white" alt="Jest" />
+  <img src="https://img.shields.io/badge/Storybook%2010-ff4785?logo=storybook&logoColor=white" alt="Storybook 10" />
+  <img src="https://img.shields.io/badge/Vitest-6e9f18?logo=vitest&logoColor=white" alt="Vitest" />
+  <img src="https://img.shields.io/badge/Playwright-2ead33?logo=playwright&logoColor=white" alt="Playwright" />
+  <img src="https://img.shields.io/badge/EAS%20Build·Update-000020?logo=expo&logoColor=white" alt="EAS Build와 EAS Update" />
+  <img src="https://img.shields.io/badge/GitHub%20Actions-2088ff?logo=githubactions&logoColor=white" alt="GitHub Actions" />
+  <img src="https://img.shields.io/badge/Sentry-362d59?logo=sentry&logoColor=white" alt="Sentry" />
+  <img src="https://img.shields.io/badge/GA4-e37400?logo=googleanalytics&logoColor=white" alt="Firebase Analytics GA4" />
+</p>
+
+<details>
+<summary><b>기술별 용도 (표)</b></summary>
 
 | 분류                  | 기술                                                                                | 용도                                                  |
 | --------------------- | ----------------------------------------------------------------------------------- | ----------------------------------------------------- |
@@ -62,10 +137,12 @@ AI·SW마에스트로 제17기 프로젝트(팀 tripleS)이며, 이 저장소는
 | **이미지**            | expo-image                                                                          | CDN 에셋·애니메이션 webp                              |
 | **다국어**            | i18next                                                                             | 한국어·영어, 키 누락·보간 불일치를 테스트로 차단      |
 | **관측**              | Sentry · Firebase Analytics(GA4) · Meta SDK                                         | 오류·성능, 행동 분석, 설치 광고 측정                  |
-| **테스트**            | Jest(jest-expo) · React Native Testing Library · Storybook 10 + Vitest + Playwright | 단위·화면, 브라우저 렌더·접근성·시각 회귀             |
+| **테스트**            | Jest(jest-expo) · React Native Testing Library · Storybook 10 + Vitest + Playwright | 단위·화면, 브라우저 렌더·접근성·시각 회귀, 웹 E2E     |
 | **빌드·배포**         | EAS Build · EAS Update(fingerprint 런타임) · GitHub Actions                         | 네이티브 빌드, OTA, CI·릴리스 자동화                  |
 | **릴리스 검사**       | [expo-release-guard](https://github.com/evan7484/expo-release-guard)                | prebuild 산출물(Info.plist·매니페스트·앱 아이콘) 검사 |
 | **서버(별도 저장소)** | Spring Boot 4.1 · Java 25                                                           | REST API, 관리자, 배치, AI 가구 생성 파이프라인       |
+
+</details>
 
 ## 🏗 시스템 아키텍처
 
@@ -129,6 +206,9 @@ flowchart TD
 
 ## 📁 프로젝트 구조
 
+<details>
+<summary><b>폴더별 역할 (표)</b></summary>
+
 | 경로                                                | 역할                                                                                       |
 | --------------------------------------------------- | ------------------------------------------------------------------------------------------ |
 | [`src/app/`](src/app)                               | Expo Router 라우트. `(tabs)/`가 앱 셸, `_layout.tsx`가 루트 Stack, 로그인·초대·위젯 딥링크 |
@@ -146,7 +226,14 @@ flowchart TD
 | [`store/`](store)                                   | 스토어 리스팅 문구의 단일 출처(글자 수·제거된 기능 언급을 테스트로 검사)                   |
 | [`docs/`](docs)                                     | 릴리스 운영, 관측, 디자인 가이드, [포트폴리오 사례](docs/portfolio)                        |
 
+</details>
+
 ## 🔧 주요 기능
+
+화면은 맨 위 [📱 화면](#-화면)에 있습니다.
+
+<details>
+<summary><b>도메인별 기능 (표)</b></summary>
 
 | 도메인         | 기능                                                                                                  |
 | -------------- | ----------------------------------------------------------------------------------------------------- |
@@ -155,21 +242,42 @@ flowchart TD
 | **뽑기·상점**  | 벽지·바닥·가구·캐릭터 뽑기, 시즌 뽑기, 재화(코인·다이아)                                              |
 | **AI 가구**    | 사진으로 가구 만들기, 내 가구함, 가구 거래소(판매·구매)                                               |
 | **집**         | 집 만들기·탐색·초대(코드·딥링크), 멤버의 방 구경, 응원, 공동 미션, 집 채팅                            |
+| **피드**       | 자유·인증 게시판, 완료한 루틴 배지, 댓글·좋아요, 신고·차단, 글에서 바로 입주 신청                     |
 | **회원**       | 카카오·구글·애플 로그인, 온보딩(목표·추천 루틴·캐릭터·닉네임), 튜토리얼 미션, 설정                    |
 | **알림·위젯**  | 푸시 알림, 홈 화면 위젯                                                                               |
 | **미니게임**   | 고양이 미니게임과 랭킹                                                                                |
+| **넓은 화면**  | 펼친 폴더블·태블릿·데스크톱 웹의 좌우 2단, 하위 화면을 옆 칸에 열기, 세로 탭 줄(터치 기기)            |
+
+</details>
 
 ## ✅ 품질과 테스트
 
-| 층                        | 규모                      | 지키는 것                                                                                                                  |
-| ------------------------- | ------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
-| **Jest 단위·화면 테스트** | 436 스위트 · 3,611 테스트 | 화면 동작, 데이터 훅의 캐시·롤백, API 어댑터, KST 날짜, 렌더 안정성(memo 경계)                                             |
-| **위생 가드 테스트**      | 14종                      | 폰트 적용·글리프 커버리지·아이콘·토큰·반응형 폭·i18n 키·앱 설정·API 주소·스토어 문구·iOS 위젯 Swift와 JS 규칙 일치         |
-| **Storybook**             | 102 테스트 · 시각 회귀 12 | 공용 컴포넌트를 실제 브라우저에서 렌더·상호작용·접근성 검사                                                                |
-| **날짜 경계 계약**        | 단말 시간대 매트릭스      | 앱이 만든 요청의 날짜가 서울 날짜인지 — 같은 기록을 서버 테스트가 다시 재생                                                |
-| **네이티브 산출물 검사**  | 모든 PR                   | prebuild한 Info.plist·매니페스트 권한·앱 아이콘 등록([expo-release-guard](https://github.com/evan7484/expo-release-guard)) |
-| **Release 실행 스모크**   | `release-smoke` 라벨      | Release 빌드를 시뮬레이터에 설치하고 첫 화면까지 확인                                                                      |
-| **자동 코드 리뷰**        | 모든 PR                   | spec 저장소를 함께 받아 API·날짜·보상 계약까지 대조                                                                        |
+```mermaid
+flowchart LR
+  PR["PR"] --> J["Jest 4,192개"]
+  PR --> G["위생 가드 14종"]
+  PR --> SB["Storybook 102개"]
+  PR --> E2E["웹 E2E 151개"]
+  PR --> N["산출물 검사"]
+  PR --> R["자동 코드 리뷰"]
+  J & G & SB & E2E & N & R --> M["dev 머지"]
+```
+
+<details>
+<summary><b>층별 규모와 지키는 것 (표)</b></summary>
+
+| 층                        | 규모                      | 지키는 것                                                                                                                              |
+| ------------------------- | ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| **Jest 단위·화면 테스트** | 491 스위트 · 4,192 테스트 | 화면 동작, 데이터 훅의 캐시·롤백, API 어댑터, KST 날짜, 렌더 안정성(memo 경계)                                                         |
+| **위생 가드 테스트**      | 14종                      | 폰트 적용·글리프 커버리지·아이콘·토큰·반응형 폭·i18n 키·앱 설정·API 주소·스토어 문구·iOS 위젯 Swift와 JS 규칙 일치                     |
+| **Storybook**             | 102 테스트 · 시각 회귀 12 | 공용 컴포넌트를 실제 브라우저에서 렌더·상호작용·접근성 검사                                                                            |
+| **웹 E2E(Playwright)**    | 151 테스트 · 화면 크기 6  | 폰·접힌/펼친 폴더블·데스크톱에서 조작 요소가 시스템 영역과 겹치지 않는지, 그림 비율, 2단 배치, 가로 스크롤 없음([가이드](docs/e2e.md)) |
+| **날짜 경계 계약**        | 단말 시간대 매트릭스      | 앱이 만든 요청의 날짜가 서울 날짜인지 — 같은 기록을 서버 테스트가 다시 재생                                                            |
+| **네이티브 산출물 검사**  | 모든 PR                   | prebuild한 Info.plist·매니페스트 권한·앱 아이콘 등록([expo-release-guard](https://github.com/evan7484/expo-release-guard))             |
+| **Release 실행 스모크**   | `release-smoke` 라벨      | Release 빌드를 시뮬레이터에 설치하고 첫 화면까지 확인                                                                                  |
+| **자동 코드 리뷰**        | 모든 PR                   | spec 저장소를 함께 받아 API·날짜·보상 계약까지 대조                                                                                    |
+
+</details>
 
 위생 가드는 사고나 리뷰 지적이 나올 때마다 규칙으로 굳힌 것입니다. 각 테스트에 계기가 된 이슈 번호가 붙어 있어, 같은 실수가 다시 들어오면 CI가 이유와 함께 막습니다.
 
@@ -196,6 +304,7 @@ flowchart TD
 
 - **웹 전용 결함**: RN Web의 접근성 상태 미매핑, 구글 로그인 버튼의 iframe 전환, 모달이 앱 프레임 밖에 붙는 문제를 각각 원인까지 좁혀 해결했습니다.
 - **병렬 i18n 전환**: 1,400개가 넘는 문구 키를 도메인별로 나눠, 충돌 없이 한국어·영어로 옮겼습니다.
+- **기기 없이 폴더블 대응**: 접었다 펴는 기기가 손에 없어, 화면 크기별 배치 규칙을 웹 E2E로 먼저 잠그고 시뮬레이터 캡처로 틀린 가정을 잡았습니다. 하위 화면 약 40개는 화면 코드를 고치지 않고 "그리는 자리"만 옆 칸으로 바꿨습니다. → [사례 기록](docs/portfolio/2026-11-23-foldable-two-pane-e2e.md)
 
 ## 🛠 트러블슈팅
 
@@ -256,16 +365,18 @@ flowchart TD
 - 실기기 녹화로 "새 화면 마운트가 300ms 동안 JS를 막는다"는 원인을 확정하고, 새 화면 대신 **같은 컴포넌트의 모드 전환**으로 바꿨습니다. 접힘은 UI 스레드로, 위치는 늦게 오는 레이아웃 이벤트 대신 기하로 계산합니다. 탭 → 접힘 시작 약 400ms → 160ms. → [사례 기록](docs/portfolio/2026-11-04-calendar-week-circle-jank.md)
 
 <details>
-<summary><b>📚 전체 사례 기록 (29건)</b></summary>
+<summary><b>📚 전체 사례 기록 (34건)</b></summary>
 
 작업 중 만난 기술적 챌린지와 트러블슈팅을 "무엇이 어려웠고, 어떻게 원인을 좁혔고, 무엇을 배웠나" 형식으로 남깁니다. 수치는 실측값만 적습니다. → [`docs/portfolio/`](docs/portfolio)
 
-- 릴리스·인프라: [시작 크래시와 산출물 검사](docs/portfolio/2026-08-19-ios-launch-crash-prebuild-output.md) · [EAS 채널 재배선](docs/portfolio/2026-09-16-ota-channel-remap.md) · [prebuild 생성물이 런타임 지문을 가른 빌드 실패](docs/portfolio/2026-09-16-fingerprint-prebuild-artifact.md) · [OTA 레인 이탈 설치본용 버전 게이트](docs/portfolio/2026-10-25-ota-stranded-install-version-gate.md) · [Meta SDK와 iOS Release 링크 실패](docs/portfolio/2026-11-04-fbsdk-prebuilt-rn-link-failure.md)
+영역별로 과정 → 문제 → 원인 → 해결 → 최종 성과 순서로 한 편에 묶은 요약은 [프로젝트 경험 기록](docs/portfolio/experience-log.md)에 있습니다.
+
+- 릴리스·인프라: [시작 크래시와 산출물 검사](docs/portfolio/2026-08-19-ios-launch-crash-prebuild-output.md) · [EAS 채널 재배선](docs/portfolio/2026-09-16-ota-channel-remap.md) · [prebuild 생성물이 런타임 지문을 가른 빌드 실패](docs/portfolio/2026-09-16-fingerprint-prebuild-artifact.md) · [OTA 레인 이탈 설치본용 버전 게이트](docs/portfolio/2026-10-25-ota-stranded-install-version-gate.md) · [Meta SDK와 iOS Release 링크 실패](docs/portfolio/2026-11-04-fbsdk-prebuilt-rn-link-failure.md) · [SDK 다운로드 장애와 지문 추적 누락](docs/portfolio/2026-11-10-ios-sdk-download-fingerprint.md) · [OTA 발행과 스토어 설치본 도달 구분](docs/portfolio/2026-11-11-ios-store-ota-feature-gap.md)
 - 방 꾸미기: [문서 모델](docs/portfolio/2026-07-21-room-editor-document-model.md) · [툴바 제스처](docs/portfolio/2026-07-30-room-editor-toolbar-gesture.md) · [터치 박스](docs/portfolio/2026-08-12-room-editor-hitbox.md) · [카탈로그 재렌더](docs/portfolio/2026-08-13-room-editor-catalogue-rerender.md) · [렌더 계약](docs/portfolio/2026-09-08-room-render-contract.md) · [실행 취소·다시 실행](docs/portfolio/2026-11-05-room-editor-undo-redo.md) · [공유 집 디오라마](docs/portfolio/2026-11-04-shared-house-diorama.md)
-- 인증·딥링크·푸시: [refresh 토큰 회전](docs/portfolio/2026-09-16-forced-logout-refresh-rotation.md) · [웜 스타트 딥링크](docs/portfolio/2026-10-12-deeplink-warm-start-duplicate-shell.md) · [iOS FCM data 누락](docs/portfolio/2026-10-28-ios-fcm-push-data-empty.md) · [웹 구글 로그인 iframe](docs/portfolio/2026-10-13-web-google-login-gis-iframe.md)
-- UI·플랫폼: [달력 원 튐](docs/portfolio/2026-11-04-calendar-week-circle-jank.md) · [Android 움짤 재생](docs/portfolio/2026-11-11-android-animated-webp-autoplay.md) · [Android Yoga flex 잘림](docs/portfolio/2026-10-10-android-yoga-flex-footer-clip.md) · [RN Web 접근성 상태](docs/portfolio/2026-09-17-rn-web-aria-state-mapping.md) · [웹 모달 테두리](docs/portfolio/2026-09-16-web-modal-frame-border.md) · [코치마크 좌표](docs/portfolio/2026-09-16-coach-mark-coordinates-tutorial-resume.md)
+- 인증·딥링크·푸시: [refresh 토큰 회전](docs/portfolio/2026-09-16-forced-logout-refresh-rotation.md) · [웜 스타트 딥링크](docs/portfolio/2026-10-12-deeplink-warm-start-duplicate-shell.md) · [iOS FCM data 누락](docs/portfolio/2026-10-28-ios-fcm-push-data-empty.md) · [웹 구글 로그인 iframe](docs/portfolio/2026-10-13-web-google-login-gis-iframe.md) · [이벤트 모달과 계정 전환 경계](docs/portfolio/2026-11-09-event-modal-dismissal-session-boundary.md)
+- UI·플랫폼: [달력 원 튐](docs/portfolio/2026-11-04-calendar-week-circle-jank.md) · [Android 움짤 재생](docs/portfolio/2026-11-11-android-animated-webp-autoplay.md) · [Android Yoga flex 잘림](docs/portfolio/2026-10-10-android-yoga-flex-footer-clip.md) · [RN Web 접근성 상태](docs/portfolio/2026-09-17-rn-web-aria-state-mapping.md) · [웹 모달 테두리](docs/portfolio/2026-09-16-web-modal-frame-border.md) · [코치마크 좌표](docs/portfolio/2026-09-16-coach-mark-coordinates-tutorial-resume.md) · [한글 입력과 빈 폰트 윤곽](docs/portfolio/2026-11-11-korean-input-empty-glyph.md) · [기기 없이 폴더블 대응](docs/portfolio/2026-11-23-foldable-two-pane-e2e.md)
 - 품질·관측: [Storybook 테스트 파이프라인](docs/portfolio/2026-09-16-storybook-test-pipeline.md) · [병렬 i18n 전환](docs/portfolio/2026-09-16-parallel-i18n-migration.md) · [트레이스 헤더와 CORS](docs/portfolio/2026-09-16-observability-trace-headers-cors.md)
-- 거래소: [구매 대기 상태](docs/portfolio/2026-10-28-market-pending-state.md) · [고정가 판매 전환](docs/portfolio/2026-11-05-fixed-price-market-transition.md)
+- 거래소·채팅: [구매 대기 상태](docs/portfolio/2026-10-28-market-pending-state.md) · [고정가 판매 전환](docs/portfolio/2026-11-05-fixed-price-market-transition.md) · [이모티콘 이미지 호환](docs/portfolio/2026-11-15-chat-emoticon-image-compatibility.md) · [이모티콘 더블 탭 방어](docs/portfolio/2026-11-15-chat-emoticon-double-tap.md)
 
 </details>
 
@@ -289,26 +400,6 @@ npx --no-install storybook dev -p 6006 --host 127.0.0.1 --no-open
 
 작성법과 검증 기준은 [Storybook 가이드](docs/storybook.md)에 있습니다.
 
-### 스크립트
-
-| 명령                                                           | 하는 일                                                                                                                            |
-| -------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
-| `npm start`                                                    | Expo dev 서버                                                                                                                      |
-| `npm run ios` / `android` / `web`                              | 플랫폼별 실행                                                                                                                      |
-| `npm run typecheck`                                            | `tsc --noEmit`                                                                                                                     |
-| `npm run lint`                                                 | `expo lint`                                                                                                                        |
-| `npm run format` / `format:check`                              | Prettier write / check                                                                                                             |
-| `npm test` / `test:watch`                                      | Jest (jest-expo + React Native Testing Library)                                                                                    |
-| `npm run gen:api-types`                                        | 로컬 사용자 API의 Swagger에서 타입 생성 (다른 명세는 `npm run gen:api-types -- <URL>`)                                             |
-| `npm run build:characters`                                     | 캐릭터 스프라이트 시트 빌드                                                                                                        |
-| `npx --no-install playwright test -c playwright.e2e.config.ts` | 웹 E2E 화면 크기별 배치 규칙([가이드](docs/e2e.md), 먼저 `npx --no-install expo export --platform web --output-dir web-build/app`) |
-| `node scripts/run-date-boundary.js`                            | spec 날짜 경계 fixture로 실제 요청 생성 검증(단말 시간대 매트릭스)                                                                 |
-| `python3 scripts/character-art-audit.py`                       | 캐릭터 아트 일관성 감사([스타일 가이드](docs/design/character-style-guide.md))                                                     |
-
-> `node scripts/…`처럼 일부 도구를 npm script로 등록하지 않은 이유: `package.json`의 scripts 한 줄도 런타임 지문을 바꿔 기존 설치본의 OTA를 끊습니다.
-
-커밋 전에 **typecheck · lint · format:check · test** 네 가지를 통과시키세요. [`ci.yml`](.github/workflows/ci.yml)이 모든 PR에서 이 네 가지와 Storybook 검사를 실행합니다.
-
 ## 🤝 기여
 
 **[`AGENTS.md`](AGENTS.md)에 코딩 규칙·브랜치 전략·배포 절차·이슈 관리가 전부 있습니다.** 코드를 건드리기 전에 읽어주세요. 특히:
@@ -318,6 +409,7 @@ npx --no-install storybook dev -p 6006 --host 127.0.0.1 --no-open
 - **`fontWeight`를 스타일에 직접 쓰지 마세요** (커스텀 폰트가 weight별 파일이라 가짜 볼드가 납니다). 굵기는 `useFontEmphasis()`로.
 - UI 문구는 i18n 키로(`ko`가 원문, `en`도 같은 키 필수). 코드·식별자는 영어, 주석은 한국어 허용.
 - 서버 상태는 react-query로, 날짜 문자열은 `todayIso()`·`toKstDate()`로만.
+- 커밋 전에 **typecheck · lint · format:check · test** 네 가지를 통과시키세요. [`ci.yml`](.github/workflows/ci.yml)이 모든 PR에서 이 네 가지와 Storybook 검사를 실행합니다.
 
 ## 📄 라이선스
 

@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { AppState } from 'react-native';
 
 import type { Routine } from '@/constants/routines';
 import { useLanguage } from '@/hooks/use-language';
@@ -6,7 +7,13 @@ import { useWidgetPresence } from '@/hooks/use-widget-presence';
 import { isScheduledOn } from '@/components/screens/my-room-screen';
 import { todayIso } from '@/utils/datetime';
 import { refreshWidgets } from '@/widgets/rougether-widgets';
-import { buildWidgetSummary, saveWidgetSummary, saveWidgetTheme } from '@/widgets/widget-data';
+import {
+  buildWidgetSummary,
+  saveWidgetSummary,
+  saveWidgetTheme,
+  takeWidgetCompletion,
+} from '@/widgets/widget-data';
+import { useLatestRef } from '@/hooks/use-stable-value';
 import { supportsHomeWidget } from '@/config/features';
 
 /**
@@ -19,18 +26,37 @@ import { supportsHomeWidget } from '@/config/features';
  * - 마지막 접속 (#1122): 위젯이 미접속 일수로 표정을 바꾼다.
  * - 언어 (#893): 요약에 앱 언어를 싣는다. 설정에서 언어만 바꿔도 요약을 다시 써서 위젯이
  *   다음 루틴 변경까지 옛 언어로 남지 않게 한다.
+ * - 위젯에서 완료 (#1836): 앱이 떠 있는 동안 위젯에서 완료하면 앱의 완료 기록이 옛것으로
+ *   남는다. 포그라운드로 돌아올 때 표시를 확인해 `onWidgetCompletion`으로 다시 받게 한다.
  */
 export function useWidgetSync({
   resolvedScheme,
   routines,
   completions,
   streak,
+  onWidgetCompletion,
 }: {
   resolvedScheme: 'light' | 'dark';
   routines: Routine[];
   completions: Record<string, string[]>;
   streak: number;
+  /** 위젯에서 완료한 뒤 앱이 돌아왔을 때 — 완료 기록을 다시 받는다. */
+  onWidgetCompletion?: () => void;
 }) {
+  const onWidgetCompletionRef = useLatestRef(onWidgetCompletion);
+  useEffect(() => {
+    if (!supportsHomeWidget()) return;
+    const check = () => {
+      void takeWidgetCompletion().then((completed) => {
+        if (completed) onWidgetCompletionRef.current?.();
+      });
+    };
+    const sub = AppState.addEventListener('change', (state) => {
+      if (state === 'active') check();
+    });
+    return () => sub.remove();
+  }, [onWidgetCompletionRef]);
+
   useEffect(() => {
     if (!supportsHomeWidget()) return;
     void saveWidgetTheme(resolvedScheme === 'dark').then(refreshWidgets);
