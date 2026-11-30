@@ -26,7 +26,7 @@ export type BuyProps = {
   owned: Set<string>;
   diamondBalance: number;
   /** Ask the parent to confirm buying this item (opens the 구매 modal). */
-  onBuyRequest: (item: { id: string; name: string; price: number }) => void;
+  onBuyRequest: (item: { id: string; name: string; price: number; gachaOnly?: boolean }) => void;
   /** Unaffordable tile tapped — the parent explains (다이아 부족 toast). */
   onBlockedBuy: () => void;
   t: Tokens;
@@ -179,7 +179,7 @@ const SwatchTile = memo(function SwatchTile({
   active: boolean;
   affordable: boolean;
   onSelect: (id: string) => void;
-  onBuyRequest: (item: { id: string; name: string; price: number }) => void;
+  onBuyRequest: (item: { id: string; name: string; price: number; gachaOnly?: boolean }) => void;
   onBlockedBuy: () => void;
   t: Tokens;
 }) {
@@ -194,8 +194,14 @@ const SwatchTile = memo(function SwatchTile({
           ? onSelect(item.id)
           : active
             ? // 프리뷰 적용 중 재탭 = 구매 (#501). 잔액 부족은 토스트.
-              affordable
-              ? onBuyRequest({ id: item.id, name: item.name, price: item.price })
+              // 뽑기 전용은 살 수 없다 — 안내는 화면의 구매 진입점이 한다.
+              affordable || item.gachaOnly
+              ? onBuyRequest({
+                  id: item.id,
+                  name: item.name,
+                  price: item.price,
+                  ...(item.gachaOnly ? { gachaOnly: true } : null),
+                })
               : onBlockedBuy()
             : onSelect(item.id)
       }
@@ -204,9 +210,12 @@ const SwatchTile = memo(function SwatchTile({
       accessibilityLabel={
         isOwned
           ? item.name
-          : tr(active ? 'roomShop.decor.grid.buyA11y' : 'roomShop.decor.grid.previewApplyA11y', {
-              name: item.name,
-            })
+          : tr(
+              active && !item.gachaOnly
+                ? 'roomShop.decor.grid.buyA11y'
+                : 'roomShop.decor.grid.previewApplyA11y',
+              { name: item.name },
+            )
       }
       style={[
         styles.tile,
@@ -232,6 +241,10 @@ const SwatchTile = memo(function SwatchTile({
       {isOwned ? (
         <Text style={[styles.tilePrice, emph('normal'), { color: t.textMuted }]}>
           {tr('roomShop.decor.grid.owned')}
+        </Text>
+      ) : item.gachaOnly ? (
+        <Text style={[styles.tilePrice, emph('normal'), { color: t.textMuted }]}>
+          {tr('roomShop.decor.grid.gachaOnly')}
         </Text>
       ) : (
         <View style={styles.priceRow}>
@@ -352,6 +365,10 @@ const FurnitureTile = memo(function FurnitureTile({
       {isOwned ? (
         <Text style={[styles.tilePrice, emph('normal'), { color: t.textMuted }]}>
           {tr('roomShop.decor.grid.owned')}
+        </Text>
+      ) : item.gachaOnly ? (
+        <Text style={[styles.tilePrice, emph('normal'), { color: t.textMuted }]}>
+          {tr('roomShop.decor.grid.gachaOnly')}
         </Text>
       ) : (
         <View style={styles.priceRow}>

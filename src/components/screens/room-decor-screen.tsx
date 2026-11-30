@@ -460,10 +460,9 @@ export function RoomDecorScreen({
       floorId: initialFloorId,
       backgroundId: initialBackgroundId,
     });
-  const saveWithoutPreviews = () => {
-    const v = strippedValues();
-    // 화면 상태도 저장값과 맞춘다 — 프리뷰가 방에 남아 보이면 안 된다.
-    // 한 단계로 — 프리뷰 빼기가 실행 취소 4번으로 쪼개지지 않게 (#1640).
+  // 화면 상태도 저장값과 맞춘다 — 프리뷰가 방에 남아 보이면 안 된다.
+  // 한 단계로 — 프리뷰 빼기가 실행 취소 4번으로 쪼개지지 않게 (#1640).
+  const commitValues = (v: ApplyValues) =>
     commitDoc(() => ({
       characterScale: v.characterScale,
       items: v.items,
@@ -471,6 +470,9 @@ export function RoomDecorScreen({
       floorId: v.floorId,
       backgroundId: v.backgroundId,
     }));
+  const saveWithoutPreviews = () => {
+    const v = strippedValues();
+    commitValues(v);
     setConfirmPreviews(false);
     proceedApply(pendingBackRef.current, v);
   };
@@ -478,7 +480,10 @@ export function RoomDecorScreen({
     if (!onBuy) return;
     setBulkBuying(true);
     try {
+      const bought: string[] = [];
       for (const pv of pendingPreviews) {
+        // 뽑기 전용은 살 수 없다 — 건너뛰고 아래에서 저장값에서 뺀다.
+        if (pv.gachaOnly) continue;
         const ok = await onBuy(pv.id);
         if (ok === false) {
           // 실패(잔액 부족 등) 토스트는 구매 훅이 띄운다 — 모달을 닫고
@@ -486,8 +491,21 @@ export function RoomDecorScreen({
           setConfirmPreviews(false);
           return;
         }
+        bought.push(pv.id);
       }
       setConfirmPreviews(false);
+      if (bought.length < pendingPreviews.length) {
+        // 못 산 것(뽑기 전용)이 남았다 — 방금 산 것만 보유로 치고 나머지를 뺀다.
+        // `owned`는 이 렌더의 값이라 방금 산 id를 직접 더한다.
+        const v = stripPreviews(currentValues(), new Set([...owned, ...bought]), {
+          wallpaperId: initialWallpaperId,
+          floorId: initialFloorId,
+          backgroundId: initialBackgroundId,
+        });
+        commitValues(v);
+        proceedApply(pendingBackRef.current, v);
+        return;
+      }
       proceedApply(pendingBackRef.current, currentValues());
     } finally {
       setBulkBuying(false);
@@ -536,7 +554,12 @@ export function RoomDecorScreen({
     [],
   );
   /** 구매 진입점 공통 (#501) — 잔액 부족은 모달 대신 토스트로 끝낸다. */
-  const requestBuy = (item: { id: string; name: string; price: number }) => {
+  const requestBuy = (item: { id: string; name: string; price: number; gachaOnly?: boolean }) => {
+    // 뽑기 전용은 서버가 구매를 받지 않는다 — 확인 창을 띄우지 않고 알려준다.
+    if (item.gachaOnly) {
+      toast(tr('roomShop.decor.gachaOnly'));
+      return;
+    }
     if (diamondBalance < item.price) {
       toast(tr('roomShop.decor.insufficientDiamond'), 'error');
       return;
@@ -628,7 +651,7 @@ export function RoomDecorScreen({
   const handleFurnitureSelect = (id: string) => {
     if (selectedId === id && !owned.has(id)) {
       const item = furniture.find((f) => f.id === id);
-      if (item) requestBuy({ id: item.id, name: item.name, price: item.price });
+      if (item) requestBuy(item);
       return;
     }
     setSelectedId(id);
@@ -912,16 +935,23 @@ export function RoomDecorScreen({
               {surfacePreviews.map((sp) => (
                 <Pressable
                   key={sp.kind}
-                  onPress={() => requestBuy({ id: sp.id, name: sp.name, price: sp.price })}
+                  onPress={() => requestBuy(sp)}
                   accessibilityRole="button"
-                  accessibilityLabel={tr('roomShop.decor.surfacePreviewBuyA11y', {
-                    surface: SURFACE_LABEL[sp.kind],
-                  })}
+                  accessibilityLabel={tr(
+                    sp.gachaOnly
+                      ? 'roomShop.decor.surfacePreviewGachaOnly'
+                      : 'roomShop.decor.surfacePreviewBuyA11y',
+                    { surface: SURFACE_LABEL[sp.kind] },
+                  )}
                   style={({ pressed }) => [pressed && pressedStyle('dim', t)]}>
                   <GlassSurface style={styles.previewChip} fallbackColor={t.surface}>
-                    <Icon name="diamond" size={10} color={t.primary} />
+                    {sp.gachaOnly ? null : <Icon name="diamond" size={10} color={t.primary} />}
                     <Text style={[Typography.supporting, { color: t.text }]}>
-                      {SURFACE_LABEL[sp.kind]} {sp.price}
+                      {sp.gachaOnly
+                        ? tr('roomShop.decor.surfacePreviewGachaOnly', {
+                            surface: SURFACE_LABEL[sp.kind],
+                          })
+                        : `${SURFACE_LABEL[sp.kind]} ${sp.price}`}
                     </Text>
                   </GlassSurface>
                 </Pressable>
