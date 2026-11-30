@@ -345,15 +345,15 @@ struct TodayWidgetView: View {
     let extra = s.total - s.done - s.remaining.count
     VStack(alignment: .leading, spacing: 5) {
       HStack(spacing: 4) {
-        FaceView(face: mood.face, size: 18)
+        FaceView(face: mood.face, size: 20)
         Spacer()
         if s.streak > 0 {
           Text("🔥\(s.streak)")
-            .font(.system(size: 11, weight: .semibold))
+            .font(.system(size: 13, weight: .semibold))
             .foregroundColor(t.warning)
         }
         Text("\(s.done)/\(s.total)")
-          .font(.system(size: 13, weight: .semibold))
+          .font(.system(size: 15, weight: .semibold))
           .foregroundColor(t.primary)
       }
       GeometryReader { geo in
@@ -371,29 +371,29 @@ struct TodayWidgetView: View {
       .frame(height: 6)
       if let message = mood.message, !allDone {
         Text(message)
-          .font(.system(size: 11, weight: .bold))
+          .font(.system(size: 13, weight: .bold))
           .foregroundColor(t.moodText(mood.face))
           .lineLimit(1)
           .truncationMode(.tail)
       }
       if s.total == 0 {
         Text("오늘 예정이 없어요")
-          .font(.system(size: 12))
+          .font(.system(size: 14))
           .foregroundColor(t.textMuted)
           .padding(.top, 2)
       } else if allDone {
         // 다 한 날에도 미접속(슬픔·울음)이 우선이면 그 문구가 오므로 색도 mood를 따른다.
         Text(mood.message ?? "모두 완료했어요! 🎉")
-          .font(.system(size: 12, weight: .semibold))
+          .font(.system(size: 14, weight: .semibold))
           .foregroundColor(t.moodText(mood.face))
           .lineLimit(2)
           .padding(.top, 2)
       } else {
         ForEach(s.remaining.prefix(3), id: \.self) { title in
           HStack(spacing: 5) {
-            Circle().strokeBorder(t.textMuted, lineWidth: 1.5).frame(width: 9, height: 9)
+            Circle().strokeBorder(t.textMuted, lineWidth: 1.5).frame(width: 11, height: 11)
             Text(title)
-              .font(.system(size: 12))
+              .font(.system(size: 14))
               .foregroundColor(t.text)
               .lineLimit(1)
               .truncationMode(.tail)
@@ -401,7 +401,7 @@ struct TodayWidgetView: View {
         }
         if extra > 0 {
           Text("+\(extra)개 더")
-            .font(.system(size: 11))
+            .font(.system(size: 12))
             .foregroundColor(t.textMuted)
         }
       }
@@ -456,20 +456,20 @@ struct RoomWidgetView: View {
         VStack(spacing: 4) {
           Text("🏡").font(.system(size: 34))
           Text("루틴을 완료하고\n방을 키워보세요")
-            .font(.system(size: 11))
+            .font(.system(size: 13))
             .multilineTextAlignment(.center)
             .foregroundColor(t.textMuted)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
       }
       HStack(spacing: 6) {
-        FaceView(face: entry.mood.face, size: 16)
+        FaceView(face: entry.mood.face, size: 18)
         Text("\(s.done)/\(s.total)")
-          .font(.system(size: 12, weight: .bold))
+          .font(.system(size: 14, weight: .bold))
           .foregroundColor(.white)
         if s.streak > 0 {
           Text("🔥\(s.streak)")
-            .font(.system(size: 11, weight: .semibold))
+            .font(.system(size: 13, weight: .semibold))
             .foregroundColor(.white)
         }
         Spacer()
