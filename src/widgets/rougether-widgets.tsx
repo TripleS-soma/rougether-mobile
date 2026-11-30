@@ -23,7 +23,8 @@ import {
 import { DarkThemes, Themes } from '@/constants/theme';
 import { WIDGET_OPEN_URL } from '@/lib/app-open';
 import { todayIso } from '@/utils/datetime';
-import { widgetCopy } from '@/widgets/widget-copy';
+import { completeWidgetItem, WIDGET_COMPLETE_ACTION } from '@/widgets/widget-complete';
+import { widgetCopy, type WidgetCopyKey } from '@/widgets/widget-copy';
 import {
   loadWidgetLastActive,
   loadWidgetRoomImage,
@@ -69,11 +70,14 @@ export function TodayListWidget({
   summary,
   dark,
   mood = NEUTRAL_MOOD,
+  notice,
 }: {
   summary: WidgetSummary;
   dark: boolean;
   /** 표정·문구 (#1122) — 태스크 핸들러가 지금 시각으로 계산해 넘긴다. */
   mood?: WidgetMood;
+  /** 위젯 완료 실패 안내 (#1836) — 표정 문구 자리에 한 번 띄운다. */
+  notice?: string;
 }) {
   const t = palette(dark);
   const progress = summary.total > 0 ? summary.done / summary.total : 0;
@@ -83,6 +87,9 @@ export function TodayListWidget({
     mood.face === 'worried' || mood.face === 'sad' || mood.face === 'crying'
       ? t.warningText
       : t.primaryText;
+  // 안내가 있으면 표정 문구보다 먼저 — 방금 누른 것에 대한 답이다.
+  const headline = notice ?? mood.message;
+  const headlineColor = notice ? t.warningText : moodColor;
   return (
     <FlexWidget
       clickAction="OPEN_URI"
@@ -96,17 +103,17 @@ export function TodayListWidget({
         flexDirection: 'column',
       }}>
       <FlexWidget style={{ flexDirection: 'row', alignItems: 'center', width: 'match_parent' }}>
-        <FaceWidget mood={mood} size={18} />
+        <FaceWidget mood={mood} size={20} />
         <FlexWidget style={{ flex: 1 }} />
         {summary.streak > 0 ? (
           <TextWidget
             text={`🔥${summary.streak}  `}
-            style={{ fontSize: 11, fontWeight: '700', color: t.warningText as `#${string}` }}
+            style={{ fontSize: 13, fontWeight: '700', color: t.warningText as `#${string}` }}
           />
         ) : null}
         <TextWidget
           text={`${summary.done}/${summary.total}`}
-          style={{ fontSize: 13, fontWeight: '700', color: t.primaryText as `#${string}` }}
+          style={{ fontSize: 15, fontWeight: '700', color: t.primaryText as `#${string}` }}
         />
       </FlexWidget>
       <FlexWidget style={{ height: 6 }} />
@@ -132,12 +139,12 @@ export function TodayListWidget({
       <FlexWidget style={{ height: 4 }} />
       {/* 표정 문구 (#1122) — 다 한 날은 축하 한 줄이 목록을 대신하고, 걱정·미접속은
           목록 위에 한 줄 얹는다. 평소(neutral)엔 없다. */}
-      {mood.message && !allDone ? (
+      {headline && !allDone ? (
         <TextWidget
-          text={mood.message}
+          text={headline}
           truncate="END"
           maxLines={1}
-          style={{ fontSize: 11, fontWeight: '700', color: moodColor as `#${string}` }}
+          style={{ fontSize: 13, fontWeight: '700', color: headlineColor as `#${string}` }}
         />
       ) : null}
       {summary.total === 0 ? (
@@ -145,7 +152,7 @@ export function TodayListWidget({
           text={widgetCopy(summary.lang, 'emptyToday')}
           truncate="END"
           maxLines={2}
-          style={{ fontSize: 12, color: t.textMuted as `#${string}` }}
+          style={{ fontSize: 14, color: t.textMuted as `#${string}` }}
         />
       ) : allDone ? (
         // 다 한 날에도 미접속(슬픔·울음)이 우선이면 그 문구가 오므로 색도 mood를 따른다.
@@ -153,39 +160,47 @@ export function TodayListWidget({
           text={mood.message ?? widgetCopy(summary.lang, 'allDone')}
           truncate="END"
           maxLines={2}
-          style={{ fontSize: 12, fontWeight: '700', color: moodColor as `#${string}` }}
+          style={{ fontSize: 14, fontWeight: '700', color: moodColor as `#${string}` }}
         />
       ) : (
         <FlexWidget style={{ flexDirection: 'column', width: 'match_parent' }}>
-          {summary.remaining.map((title, i) => (
-            <FlexWidget
-              key={`r-${i}`}
-              style={{
-                flexDirection: 'row',
-                alignItems: 'center',
-                paddingVertical: 2,
-                width: 'match_parent',
-              }}>
-              <TextWidget
-                text="○ "
-                style={{ fontSize: 12, color: t.textDisabled as `#${string}` }}
-              />
-              <FlexWidget style={{ flex: 1 }}>
+          {summary.remaining.map((title, i) => {
+            // 줄을 누르면 바로 완료 (#1836). id가 없는 구버전 요약은 껍데기의 "앱 열기"를 따른다.
+            const item = summary.remainingItems?.[i];
+            const click = item
+              ? { clickAction: WIDGET_COMPLETE_ACTION, clickActionData: { id: item.id } }
+              : {};
+            return (
+              <FlexWidget
+                key={`r-${i}`}
+                {...click}
+                style={{
+                  flexDirection: 'row',
+                  alignItems: 'center',
+                  paddingVertical: 3,
+                  width: 'match_parent',
+                }}>
                 <TextWidget
-                  text={title}
-                  truncate="END"
-                  maxLines={1}
-                  style={{ fontSize: 12, color: t.text as `#${string}`, width: 'match_parent' }}
+                  text="○ "
+                  style={{ fontSize: 14, color: t.textDisabled as `#${string}` }}
                 />
+                <FlexWidget style={{ flex: 1 }}>
+                  <TextWidget
+                    text={title}
+                    truncate="END"
+                    maxLines={1}
+                    style={{ fontSize: 14, color: t.text as `#${string}`, width: 'match_parent' }}
+                  />
+                </FlexWidget>
               </FlexWidget>
-            </FlexWidget>
-          ))}
+            );
+          })}
           {summary.total - summary.done > summary.remaining.length ? (
             <TextWidget
               text={widgetCopy(summary.lang, 'more', {
                 count: summary.total - summary.done - summary.remaining.length,
               })}
-              style={{ fontSize: 11, color: t.textMuted as `#${string}`, paddingTop: 2 }}
+              style={{ fontSize: 12, color: t.textMuted as `#${string}`, paddingTop: 2 }}
             />
           ) : null}
         </FlexWidget>
@@ -251,7 +266,7 @@ export function MyRoomWidget({
           <TextWidget text="🐾" style={{ fontSize: 28 }} />
           <TextWidget
             text={widgetCopy(summary.lang, 'roomEmpty')}
-            style={{ fontSize: 11, color: t.textMuted as `#${string}`, paddingTop: 4 }}
+            style={{ fontSize: 13, color: t.textMuted as `#${string}`, paddingTop: 4 }}
           />
         </FlexWidget>
       )}
@@ -263,16 +278,16 @@ export function MyRoomWidget({
           paddingHorizontal: 12,
           paddingVertical: 7,
         }}>
-        <FaceWidget mood={mood} size={16} />
+        <FaceWidget mood={mood} size={18} />
         <TextWidget
           text={` ${summary.done}/${summary.total}`}
-          style={{ fontSize: 12, fontWeight: '700', color: t.primaryText as `#${string}` }}
+          style={{ fontSize: 14, fontWeight: '700', color: t.primaryText as `#${string}` }}
         />
         <FlexWidget style={{ flex: 1 }} />
         {summary.streak > 0 ? (
           <TextWidget
             text={widgetCopy(summary.lang, 'streakDays', { streak: summary.streak })}
-            style={{ fontSize: 12, fontWeight: '700', color: t.warningText as `#${string}` }}
+            style={{ fontSize: 14, fontWeight: '700', color: t.warningText as `#${string}` }}
           />
         ) : null}
       </FlexWidget>
@@ -281,7 +296,10 @@ export function MyRoomWidget({
 }
 
 /** 이름별 위젯 트리 — 태스크 핸들러와 즉시 갱신이 공유한다. */
-async function buildWidget(widgetName: string): Promise<React.JSX.Element> {
+async function buildWidget(
+  widgetName: string,
+  noticeKey?: WidgetCopyKey,
+): Promise<React.JSX.Element> {
   // 앱의 테마 모드 설정이 반영된 실효 스킴을 우선한다 (#746) — 저장값이 없는
   // 구버전 상태에서만 시스템 스킴으로 폴백.
   const saved = await loadWidgetTheme();
@@ -298,12 +316,22 @@ async function buildWidget(widgetName: string): Promise<React.JSX.Element> {
     const roomImage = await loadWidgetRoomImage();
     return <MyRoomWidget summary={summary} roomImage={roomImage} dark={dark} mood={mood} />;
   }
-  return <TodayListWidget summary={summary} dark={dark} mood={mood} />;
+  const notice = noticeKey ? widgetCopy(summary.lang, noticeKey) : undefined;
+  return <TodayListWidget summary={summary} dark={dark} mood={mood} notice={notice} />;
 }
 
 /** 위젯 태스크 핸들러 — 추가/주기 갱신/리사이즈 등 시스템 이벤트에 렌더. */
 export async function widgetTaskHandler(props: WidgetTaskHandlerProps): Promise<void> {
-  props.renderWidget(await buildWidget(props.widgetInfo.widgetName));
+  let noticeKey: WidgetCopyKey | undefined;
+  // 루틴 줄 탭 (#1836) — 완료를 보내고, 실패하면 앱을 열라는 안내를 한 번 띄운다.
+  if (props.widgetAction === 'WIDGET_CLICK' && props.clickAction === WIDGET_COMPLETE_ACTION) {
+    const id = props.clickActionData?.id;
+    const result = typeof id === 'string' ? await completeWidgetItem(id) : 'stale';
+    if (result === 'failed') noticeKey = 'openToComplete';
+    // 내 방 위젯의 완료 수도 같이 맞춘다.
+    if (result === 'done') refreshWidgets();
+  }
+  props.renderWidget(await buildWidget(props.widgetInfo.widgetName, noticeKey));
 }
 
 /**

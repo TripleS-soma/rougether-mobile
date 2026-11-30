@@ -1,5 +1,8 @@
 import {
   buildWidgetSummary,
+  completeWidgetSummaryItem,
+  markWidgetCompletion,
+  takeWidgetCompletion,
   loadWidgetLastActive,
   loadWidgetRoomImage,
   loadWidgetSummary,
@@ -30,6 +33,11 @@ describe('widget-data (#604)', () => {
       streak: 7,
       date: '2026-07-30',
       remaining: ['영양제', '산책', '독서'],
+      remainingItems: [
+        { id: '2', title: '영양제' },
+        { id: '3', title: '산책' },
+        { id: '4', title: '독서' },
+      ],
     });
     // 다른 날짜의 완료 기록은 오늘 완료로 치지 않는다.
     expect(buildWidgetSummary(scheduled, { '1': ['2026-07-29'] }, 0, '2026-07-30').done).toBe(0);
@@ -39,6 +47,7 @@ describe('widget-data (#604)', () => {
       streak: 3,
       date: '2026-07-30',
       remaining: [],
+      remainingItems: [],
     });
   });
 
@@ -87,5 +96,44 @@ describe('widget-data (#604)', () => {
       await saveWidgetSummary({ done: 0, total: 1, streak: 0, remaining: [], lang: 'ko' });
       expect((await loadWidgetSummary())?.lang).toBe('ko');
     });
+  });
+});
+
+// 위젯에서 바로 완료 (#1836)
+describe('위젯 완료 반영', () => {
+  const base = {
+    done: 1,
+    total: 4,
+    streak: 2,
+    date: '2026-11-30',
+    remaining: ['영양제', '산책', '독서'],
+    remainingItems: [
+      { id: 'r2', title: '영양제' },
+      { id: 't3', title: '산책' },
+      { id: 'r4', title: '독서' },
+    ],
+  };
+
+  it('완료한 줄을 빼고 완료 수를 올린다', () => {
+    expect(completeWidgetSummaryItem(base, 't3')).toEqual({
+      ...base,
+      done: 2,
+      remaining: ['영양제', '독서'],
+      remainingItems: [
+        { id: 'r2', title: '영양제' },
+        { id: 'r4', title: '독서' },
+      ],
+    });
+  });
+
+  it('요약에 없는 id는 그대로 — 두 번 눌려도 숫자가 더 오르지 않는다', () => {
+    expect(completeWidgetSummaryItem(base, 'r99')).toBe(base);
+  });
+
+  it('완료 표시는 한 번만 읽힌다', async () => {
+    expect(await takeWidgetCompletion()).toBe(false);
+    await markWidgetCompletion('2026-11-30T01:00:00.000Z');
+    expect(await takeWidgetCompletion()).toBe(true);
+    expect(await takeWidgetCompletion()).toBe(false);
   });
 });
