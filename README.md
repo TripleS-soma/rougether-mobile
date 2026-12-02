@@ -81,24 +81,23 @@ timeline
   2026.08 : 1.2.0 기기 캘린더 가져오기 : 산출물 검사 체계
   2026.09 : 1.5.3 홈 위젯 : 한국어·영어 전환 : Storybook 테스트 : Sentry·GA4
   2026.10 : 피드·가구 거래소 : 버전 게이트
-  2026.11 : 1.5.5 Meta SDK·ATT : expo-release-guard 공개 : 폴더블 2단 배치 : 1.5.7 UIScene
+  2026.11 : 1.5.5 Meta SDK·ATT : 폴더블 2단 배치 : 1.5.7 UIScene
 ```
 
 <details>
 <summary><b>📝 주요 이정표 (표)</b></summary>
 
-| 시기          | 내용                                                                                                             |
-| ------------- | ---------------------------------------------------------------------------------------------------------------- |
-| 2026.06.26    | 개발 시작 — 웹 프로토타입(Figma Make)의 화면을 Expo로 포팅                                                       |
-| 2026.08       | 1.2.0 — 기기 캘린더 가져오기. 출시 직전 시작 크래시를 산출물 검사로 막는 체계를 세움                             |
-| 2026.09.16    | 1.5.3 네이티브 윈도우 — 홈 위젯 표정 등                                                                          |
-| 2026.09       | i18n(한국어·영어) 전환, Storybook 테스트 파이프라인, 관측(Sentry·GA4) 정비                                       |
-| 2026.09~10    | 피드·가구 거래소 연동, 버전 게이트(OTA 레인 이탈 설치본 안내)                                                    |
-| 2026.11.04    | 1.5.5 — Meta SDK·ATT(설치 광고 측정), 눌림 피드백                                                                |
-| 2026.11.08    | 릴리스 사전 검사를 오픈소스 CLI [expo-release-guard](https://github.com/evan7484/expo-release-guard)로 분리·배포 |
-| 2026.11.09    | 캐릭터 대기 동작, 캐릭터 스타일 가이드, 뽑기 화면 문구 정리                                                      |
-| 2026.11.20~25 | 접었다 펴는 기기 대응 — 웹 E2E(6개 화면 크기)로 배치 규칙을 잠그고, 넓은 화면을 좌우 2단으로                     |
-| 2026.11.25    | 1.5.7 — 아이폰 Duo 전체 화면을 위한 UIScene 생명주기 채택, Xcode 27 빌드                                         |
+| 시기          | 내용                                                                                         |
+| ------------- | -------------------------------------------------------------------------------------------- |
+| 2026.06.26    | 개발 시작 — 웹 프로토타입(Figma Make)의 화면을 Expo로 포팅                                   |
+| 2026.08       | 1.2.0 — 기기 캘린더 가져오기. 출시 직전 시작 크래시를 산출물 검사로 막는 체계를 세움         |
+| 2026.09.16    | 1.5.3 네이티브 윈도우 — 홈 위젯 표정 등                                                      |
+| 2026.09       | i18n(한국어·영어) 전환, Storybook 테스트 파이프라인, 관측(Sentry·GA4) 정비                   |
+| 2026.09~10    | 피드·가구 거래소 연동, 버전 게이트(OTA 레인 이탈 설치본 안내)                                |
+| 2026.11.04    | 1.5.5 — Meta SDK·ATT(설치 광고 측정), 눌림 피드백                                            |
+| 2026.11.09    | 캐릭터 대기 동작, 캐릭터 스타일 가이드, 뽑기 화면 문구 정리                                  |
+| 2026.11.20~25 | 접었다 펴는 기기 대응 — 웹 E2E(6개 화면 크기)로 배치 규칙을 잠그고, 넓은 화면을 좌우 2단으로 |
+| 2026.11.25    | 1.5.7 — 아이폰 Duo 전체 화면을 위한 UIScene 생명주기 채택, Xcode 27 빌드                     |
 
 </details>
 
@@ -128,19 +127,18 @@ timeline
 <details>
 <summary><b>기술별 용도 (표)</b></summary>
 
-| 분류                  | 기술                                                                                | 용도                                                  |
-| --------------------- | ----------------------------------------------------------------------------------- | ----------------------------------------------------- |
-| **앱**                | Expo SDK 55 · React Native 0.83 · React 19.2 · TypeScript(strict)                   | iOS·Android·웹 단일 코드베이스                        |
-| **라우팅**            | Expo Router 55                                                                      | 파일 기반 라우팅, 딥링크(초대·위젯)                   |
-| **서버 상태**         | TanStack Query 5                                                                    | 캐시·무효화·포커스 재조회                             |
-| **애니메이션·제스처** | Reanimated 4 · Gesture Handler 2.30                                                 | UI 스레드 애니메이션, 방 꾸미기 편집기 제스처         |
-| **이미지**            | expo-image                                                                          | CDN 에셋·애니메이션 webp                              |
-| **다국어**            | i18next                                                                             | 한국어·영어, 키 누락·보간 불일치를 테스트로 차단      |
-| **관측**              | Sentry · Firebase Analytics(GA4) · Meta SDK                                         | 오류·성능, 행동 분석, 설치 광고 측정                  |
-| **테스트**            | Jest(jest-expo) · React Native Testing Library · Storybook 10 + Vitest + Playwright | 단위·화면, 브라우저 렌더·접근성·시각 회귀, 웹 E2E     |
-| **빌드·배포**         | EAS Build · EAS Update(fingerprint 런타임) · GitHub Actions                         | 네이티브 빌드, OTA, CI·릴리스 자동화                  |
-| **릴리스 검사**       | [expo-release-guard](https://github.com/evan7484/expo-release-guard)                | prebuild 산출물(Info.plist·매니페스트·앱 아이콘) 검사 |
-| **서버(별도 저장소)** | Spring Boot 4.1 · Java 25                                                           | REST API, 관리자, 배치, AI 가구 생성 파이프라인       |
+| 분류                  | 기술                                                                                | 용도                                              |
+| --------------------- | ----------------------------------------------------------------------------------- | ------------------------------------------------- |
+| **앱**                | Expo SDK 55 · React Native 0.83 · React 19.2 · TypeScript(strict)                   | iOS·Android·웹 단일 코드베이스                    |
+| **라우팅**            | Expo Router 55                                                                      | 파일 기반 라우팅, 딥링크(초대·위젯)               |
+| **서버 상태**         | TanStack Query 5                                                                    | 캐시·무효화·포커스 재조회                         |
+| **애니메이션·제스처** | Reanimated 4 · Gesture Handler 2.30                                                 | UI 스레드 애니메이션, 방 꾸미기 편집기 제스처     |
+| **이미지**            | expo-image                                                                          | CDN 에셋·애니메이션 webp                          |
+| **다국어**            | i18next                                                                             | 한국어·영어, 키 누락·보간 불일치를 테스트로 차단  |
+| **관측**              | Sentry · Firebase Analytics(GA4) · Meta SDK                                         | 오류·성능, 행동 분석, 설치 광고 측정              |
+| **테스트**            | Jest(jest-expo) · React Native Testing Library · Storybook 10 + Vitest + Playwright | 단위·화면, 브라우저 렌더·접근성·시각 회귀, 웹 E2E |
+| **빌드·배포**         | EAS Build · EAS Update(fingerprint 런타임) · GitHub Actions                         | 네이티브 빌드, OTA, CI·릴리스 자동화              |
+| **서버(별도 저장소)** | Spring Boot 4.1 · Java 25                                                           | REST API, 관리자, 배치, AI 가구 생성 파이프라인   |
 
 </details>
 
@@ -273,7 +271,7 @@ flowchart LR
 | **Storybook**             | 102 테스트 · 시각 회귀 12 | 공용 컴포넌트를 실제 브라우저에서 렌더·상호작용·접근성 검사                                                                            |
 | **웹 E2E(Playwright)**    | 151 테스트 · 화면 크기 6  | 폰·접힌/펼친 폴더블·데스크톱에서 조작 요소가 시스템 영역과 겹치지 않는지, 그림 비율, 2단 배치, 가로 스크롤 없음([가이드](docs/e2e.md)) |
 | **날짜 경계 계약**        | 단말 시간대 매트릭스      | 앱이 만든 요청의 날짜가 서울 날짜인지 — 같은 기록을 서버 테스트가 다시 재생                                                            |
-| **네이티브 산출물 검사**  | 모든 PR                   | prebuild한 Info.plist·매니페스트 권한·앱 아이콘 등록([expo-release-guard](https://github.com/evan7484/expo-release-guard))             |
+| **네이티브 산출물 검사**  | 모든 PR                   | prebuild한 Info.plist·매니페스트 권한·앱 아이콘 등록                                                                                   |
 | **Release 실행 스모크**   | `release-smoke` 라벨      | Release 빌드를 시뮬레이터에 설치하고 첫 화면까지 확인                                                                                  |
 | **자동 코드 리뷰**        | 모든 PR                   | spec 저장소를 함께 받아 API·날짜·보상 계약까지 대조                                                                                    |
 
@@ -320,8 +318,7 @@ flowchart LR
 
 **💡 해결**
 
-- 입력 쪽(`app.json` 위생 테스트)과 **산출물 쪽(prebuild한 Info.plist 검사)** 을 두 겹으로 막고, 산출물 검사는 라벨과 상관없이 모든 PR에서 돌게 했습니다.
-- 이후 이 검사들을 오픈소스 CLI [expo-release-guard](https://github.com/evan7484/expo-release-guard)로 분리해 npm에 배포했습니다. → [사례 기록](docs/portfolio/2026-08-19-ios-launch-crash-prebuild-output.md)
+- 입력 쪽(`app.json` 위생 테스트)과 **산출물 쪽(prebuild한 Info.plist 검사)** 을 두 겹으로 막고, 산출물 검사는 라벨과 상관없이 모든 PR에서 돌게 했습니다. → [사례 기록](docs/portfolio/2026-08-19-ios-launch-crash-prebuild-output.md)
 
 ### 🔀 **심사 제출된 테스트 빌드가 개발 OTA를 받을 뻔함**
 
