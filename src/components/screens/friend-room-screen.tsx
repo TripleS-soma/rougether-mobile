@@ -232,47 +232,28 @@ export function FriendRoomScreen({
     const id = burstSeq.current++;
     setBursts((prev) => [...prev, { id, type }]);
   };
-  // 연타 윈도우 (#491) — 첫 탭부터 5초는 자유 연타(연출만) 후 딱 1회 전송.
+  // 연타 윈도우 (#491) — 첫 탭에 바로 1회 전송하고, 그때부터 5초는 자유 연타(연출만).
   // 서버 cheer는 count 없는 원탭 + 같은 타입 하루 5회 한도(V23, 초과 409)라 연타를 모아
-  // 보낼 수 없다: 연타 = 연출, 전송 = 윈도우당 1회. 전송이 끝난 타입을
+  // 보낼 수 없다: 연타 = 연출, 전송 = 윈도우당 1회. 윈도우가 끝난 타입을
   // 다시 누르면 기존 재전송 확인 모달(#427)로 이어진다.
-  const CHEER_SEND_DELAY_MS = 5000;
-  const pendingCheers = useRef<Map<CheerType, ReturnType<typeof setTimeout>>>(new Map());
-  const onCheerRef = useRef(onCheer);
-  onCheerRef.current = onCheer;
-  const fireCheer = (type: CheerType) => {
-    pendingCheers.current.delete(type);
-    setCheeredTypes((prev) => (prev.includes(type) ? prev : [...prev, type]));
-    onCheerRef.current?.(type);
-  };
-  // 재전송(확인 모달 통과)은 지금처럼 즉시 — 사용자가 명시적으로 확인했다.
+  // 예전엔 윈도우가 끝날 때 보냈는데, 기다려도 보내는 내용이 같고 그 사이 앱을 내리면
+  // 응원이 사라졌다 — 먼저 보내면 토스트·푸시도 탭과 같이 나간다.
+  const CHEER_WINDOW_MS = 5000;
+  const cheerWindowUntil = useRef<Map<CheerType, number>>(new Map());
+  // 첫 전송과 재전송(확인 모달 통과) 공통 — 둘 다 즉시 보낸다.
   const sendCheer = (type: CheerType) => {
     setCheeredTypes((prev) => (prev.includes(type) ? prev : [...prev, type]));
     playCheerFx(type);
     onCheer?.(type);
   };
   const requestCheer = (type: CheerType) => {
+    const now = Date.now();
     // 윈도우 진행 중인 타입 — 연출만 (자유 연타 구간).
-    if (pendingCheers.current.has(type)) return playCheerFx(type);
+    if (now < (cheerWindowUntil.current.get(type) ?? 0)) return playCheerFx(type);
     if (cheeredTypes.includes(type)) return setConfirmCheer(type);
-    playCheerFx(type);
-    pendingCheers.current.set(
-      type,
-      setTimeout(() => fireCheer(type), CHEER_SEND_DELAY_MS),
-    );
+    cheerWindowUntil.current.set(type, now + CHEER_WINDOW_MS);
+    sendCheer(type);
   };
-  // 윈도우가 끝나기 전에 화면을 나가면 미전송 응원을 즉시 flush —
-  // 누른 응원이 조용히 사라지지 않게.
-  useEffect(
-    () => () => {
-      for (const [type, timer] of pendingCheers.current) {
-        clearTimeout(timer);
-        onCheerRef.current?.(type);
-      }
-      pendingCheers.current.clear();
-    },
-    [],
-  );
 
   // Guestbook: server list when wired; a local demo list otherwise.
   const [localNotes, setLocalNotes] = useState<GuestbookEntry[]>(DEMO_GUESTBOOK);
