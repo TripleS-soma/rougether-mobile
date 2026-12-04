@@ -126,37 +126,41 @@ describe('FriendRoomScreen', () => {
     expect(queryByLabelText('이전 주')).toBeNull();
   });
 
-  it('첫 탭 후 5초 연타 윈도우 — 연타는 전송 0, 5초 지점에 1회만 (#491)', async () => {
+  it('첫 탭에 바로 1회 전송하고, 5초 연타 윈도우 안의 연타는 연출만 (#491)', async () => {
     jest.useFakeTimers();
     const onCheer = jest.fn();
-    const { getByText } = await render(<FriendRoomScreen onCheer={onCheer} />);
+    const { getByText, queryByText } = await render(<FriendRoomScreen onCheer={onCheer} />);
 
-    // 윈도우 안의 연타는 연출만 — 요청이 나가지 않는다.
+    // 기다리지 않고 첫 탭에 나간다.
     await fireEvent.press(getByText('응원하기'));
-    await fireEvent.press(getByText('응원하기'));
-    await fireEvent.press(getByText('응원하기'));
-    expect(onCheer).not.toHaveBeenCalled();
+    expect(onCheer).toHaveBeenCalledTimes(1);
+    expect(onCheer).toHaveBeenCalledWith('support');
 
+    // 윈도우 안의 연타는 연출만 — 추가 전송도, 확인 모달도 없다.
+    await fireEvent.press(getByText('응원하기'));
+    await fireEvent.press(getByText('응원하기'));
+    expect(onCheer).toHaveBeenCalledTimes(1);
+    expect(queryByText('오늘은 이미 보낸 응원이에요. 그래도 보낼까요?')).toBeNull();
+
+    // 윈도우가 끝나도 뒤늦게 나가는 전송은 없다.
     await act(async () => {
       jest.advanceTimersByTime(5000);
     });
     expect(onCheer).toHaveBeenCalledTimes(1);
-    expect(onCheer).toHaveBeenCalledWith('support');
     jest.useRealTimers();
   });
 
-  it('윈도우가 끝나기 전에 나가면 미전송 응원을 flush한다 (#491)', async () => {
+  it('보낸 뒤 바로 나가도 다시 보내지 않는다 (#491)', async () => {
     jest.useFakeTimers();
     const onCheer = jest.fn();
     const ui = await render(<FriendRoomScreen onCheer={onCheer} />);
     await fireEvent.press(ui.getByText('응원하기'));
-    expect(onCheer).not.toHaveBeenCalled();
+    expect(onCheer).toHaveBeenCalledTimes(1);
 
     await act(async () => {
-      ui.unmount(); // 5초 전 이탈 — 나가면서 전송.
+      ui.unmount();
     });
     expect(onCheer).toHaveBeenCalledTimes(1);
-    expect(onCheer).toHaveBeenCalledWith('support');
     jest.useRealTimers();
   });
 
@@ -167,14 +171,14 @@ describe('FriendRoomScreen', () => {
       <FriendRoomScreen onCheer={onCheer} />,
     );
 
-    // 첫 요청은 모달 없이 — 5초 윈도우가 끝나면 전송 (#491).
+    // 첫 요청은 모달 없이 바로 전송 (#491).
     await fireEvent.press(getByText('응원하기'));
+    expect(onCheer).toHaveBeenCalledTimes(1);
     await act(async () => {
       jest.advanceTimersByTime(5000);
     });
-    expect(onCheer).toHaveBeenCalledTimes(1);
 
-    // 전송이 끝난 같은 타입 재탭 → 전송 대신 확인 모달.
+    // 윈도우가 끝난 같은 타입 재탭 → 전송 대신 확인 모달.
     await fireEvent.press(getByText('응원하기'));
     expect(onCheer).toHaveBeenCalledTimes(1);
     expect(getByText('오늘은 이미 보낸 응원이에요. 그래도 보낼까요?')).toBeTruthy();
@@ -192,20 +196,15 @@ describe('FriendRoomScreen', () => {
     jest.useRealTimers();
   });
 
-  it('다른 타입 응원은 각자 윈도우로 모달 없이 전송된다 (#427/#491)', async () => {
-    jest.useFakeTimers();
+  it('다른 타입 응원은 각자 윈도우로 모달 없이 바로 전송된다 (#427/#491)', async () => {
     const onCheer = jest.fn();
     const { getByText, queryByText } = await render(<FriendRoomScreen onCheer={onCheer} />);
     await fireEvent.press(getByText('응원하기'));
     await fireEvent.press(getByText('잘하고 있어!'));
     expect(queryByText('오늘은 이미 보낸 응원이에요. 그래도 보낼까요?')).toBeNull();
-    await act(async () => {
-      jest.advanceTimersByTime(5000);
-    });
     expect(onCheer).toHaveBeenCalledTimes(2);
     expect(onCheer).toHaveBeenCalledWith('support');
     expect(onCheer).toHaveBeenCalledWith('great');
-    jest.useRealTimers();
   });
 
   it('renders the server guestbook and writes through the API callback', async () => {
