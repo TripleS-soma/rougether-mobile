@@ -89,6 +89,22 @@ describe('AuthProvider — 소셜 로그인 매핑', () => {
     <AuthProvider>{children}</AuthProvider>
   );
 
+  it.each([false, true])(
+    '다른 카카오계정 선택(%s)일 때만 카카오톡 대신 계정 인증을 연다',
+    async (switchAccount) => {
+      (kakaoNativeLogin as jest.Mock).mockRejectedValueOnce(
+        Object.assign(new Error('cancelled'), { code: 'Cancelled' }),
+      );
+      const { result } = await renderHook(() => useAuth(), { wrapper });
+      await act(async () => {
+        expect(await result.current.loginWithKakao({ switchAccount })).toBe('cancelled');
+      });
+      expect(kakaoNativeLogin).toHaveBeenLastCalledWith(
+        switchAccount ? { useKakaoAccountLogin: true, prompts: ['Login'] } : undefined,
+      );
+    },
+  );
+
   it('구글: 성공 → ok, 계정 시트 취소 → cancelled (서버 호출 없음)', async () => {
     global.fetch = jest.fn(async () =>
       res(200, { userId: 1, accessToken: 'a1', refreshToken: 'r1' }),

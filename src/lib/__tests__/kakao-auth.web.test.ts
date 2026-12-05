@@ -83,25 +83,29 @@ describe('getKakaoAccessToken (web)', () => {
     expect(window.location.search).toBe('');
   });
 
-  it('일반 진입이면 state를 저장하고 kauth로 떠난다 (끝나지 않는 Promise)', async () => {
-    const assign = jest.fn();
-    const original = window.location;
-    Object.defineProperty(window, 'location', {
-      configurable: true,
-      value: { ...original, origin: ORIGIN, search: '', href: `${ORIGIN}/login`, assign },
-    });
-    try {
-      const { getKakaoAccessToken } = loadModule('rest-key');
-      void getKakaoAccessToken();
-      await Promise.resolve();
-      expect(assign).toHaveBeenCalledTimes(1);
-      const url = new URL(assign.mock.calls[0][0] as string);
-      expect(url.origin).toBe('https://kauth.kakao.com');
-      expect(url.searchParams.get('client_id')).toBe('rest-key');
-      expect(url.searchParams.get('redirect_uri')).toBe(`${ORIGIN}/login`);
-      expect(url.searchParams.get('state')).toBe(window.sessionStorage.getItem(STATE_KEY));
-    } finally {
-      Object.defineProperty(window, 'location', { configurable: true, value: original });
-    }
-  });
+  it.each([false, true])(
+    '인가 요청은 다른 계정 선택(%s)일 때만 재인증한다',
+    async (switchAccount) => {
+      const assign = jest.fn();
+      const original = window.location;
+      Object.defineProperty(window, 'location', {
+        configurable: true,
+        value: { ...original, origin: ORIGIN, search: '', href: `${ORIGIN}/login`, assign },
+      });
+      try {
+        const { getKakaoAccessToken } = loadModule('rest-key');
+        void getKakaoAccessToken({ switchAccount });
+        await Promise.resolve();
+        expect(assign).toHaveBeenCalledTimes(1);
+        const url = new URL(assign.mock.calls[0][0] as string);
+        expect(url.searchParams.get('prompt')).toBe(switchAccount ? 'login' : null);
+        expect(url.origin).toBe('https://kauth.kakao.com');
+        expect(url.searchParams.get('client_id')).toBe('rest-key');
+        expect(url.searchParams.get('redirect_uri')).toBe(`${ORIGIN}/login`);
+        expect(url.searchParams.get('state')).toBe(window.sessionStorage.getItem(STATE_KEY));
+      } finally {
+        Object.defineProperty(window, 'location', { configurable: true, value: original });
+      }
+    },
+  );
 });

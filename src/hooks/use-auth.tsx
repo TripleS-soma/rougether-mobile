@@ -42,7 +42,7 @@ type AuthContextValue = {
    */
   loginWithGoogle: () => Promise<SocialLoginResult>;
   /** 카카오 로그인 (#489 소셜 2차): 카카오 SDK → access token → POST /auth/kakao. */
-  loginWithKakao: () => Promise<SocialLoginResult>;
+  loginWithKakao: (options?: { switchAccount: boolean }) => Promise<SocialLoginResult>;
   /** 애플 로그인 (#489 소셜 3차, iOS 전용): Apple 시트 → identityToken → POST /auth/apple. */
   loginWithApple: () => Promise<SocialLoginResult>;
   logout: () => Promise<void>;
@@ -192,10 +192,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           (idToken, options) => googleLogin(idToken, options),
           onAuthed,
         ),
-      loginWithKakao: () =>
+      loginWithKakao: (options) =>
         socialLogin(
           'kakao',
-          getKakaoAccessToken,
+          () => getKakaoAccessToken(options),
           (accessToken, options) => kakaoLogin(accessToken, options),
           onAuthed,
         ),

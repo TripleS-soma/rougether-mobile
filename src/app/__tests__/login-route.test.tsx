@@ -25,7 +25,7 @@ jest.mock('@/hooks/use-auth', () => {
   const auth = {
     login: jest.fn(),
     loginWithGoogle: () => mockGoogle(),
-    loginWithKakao: () => mockKakao(),
+    loginWithKakao: (...args: unknown[]) => mockKakao(...args),
     loginWithApple: jest.fn(),
   };
   return { useAuth: () => auth };
@@ -137,4 +137,47 @@ describe('웹 구글 리다이렉트 복귀 (#1532)', () => {
     await waitFor(() => expect(ui.getByText(/구글 로그인에 실패했어요/)).toBeTruthy());
     expect(mockReplace).not.toHaveBeenCalled();
   });
+});
+
+it('다른 카카오계정 버튼으로는 계정을 다시 인증한다', async () => {
+  mockKakao.mockResolvedValue('cancelled');
+  const ui = await render(<Login />);
+  await fireEvent.press(ui.getByText('다른 카카오계정으로 로그인'));
+  expect(mockKakao).toHaveBeenCalledWith({ switchAccount: true });
+  expect(mockReplace).not.toHaveBeenCalled();
+});
+
+describe('웹 복귀 후 기존 계정으로 로그인', () => {
+  it.each(['google', 'kakao'] as const)(
+    '%s에서 돌아와 기존 가입 방식으로 다시 로그인한다',
+    async (provider) => {
+      mockGoogleRedirect = provider === 'google';
+      mockRedirect = provider === 'kakao';
+      const existing = provider === 'google' ? 'kakao' : 'google';
+      const resume = provider === 'google' ? mockGoogle : mockKakao;
+      const loginWithExisting = existing === 'google' ? mockGoogle : mockKakao;
+      const continueAsNew = jest.fn();
+      resume.mockImplementationOnce(async () => {
+        mockGoogleRedirect = false;
+        mockRedirect = false;
+        return {
+          status: 'conflict',
+          providers: [existing],
+          message: '기존 계정이 있어요.',
+          continueAsNew,
+        };
+      });
+      loginWithExisting.mockResolvedValue('ok');
+
+      const ui = await render(<Login />);
+      const button = await ui.findByLabelText(
+        existing === 'kakao' ? '카카오로 로그인' : '구글로 로그인',
+      );
+      expect(mockReplace).not.toHaveBeenCalled();
+      await fireEvent.press(button);
+      await waitFor(() => expect(mockReplace).toHaveBeenCalledWith('/'));
+      expect(loginWithExisting).toHaveBeenCalledTimes(1);
+      expect(continueAsNew).not.toHaveBeenCalled();
+    },
+  );
 });

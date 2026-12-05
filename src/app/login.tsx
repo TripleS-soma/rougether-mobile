@@ -9,7 +9,7 @@ import { track } from '@/lib/analytics';
 import { hasGoogleRedirect } from '@/lib/google-auth';
 import { hasKakaoRedirect } from '@/lib/kakao-auth';
 import { loadLastLoginProvider, type SocialProvider } from '@/lib/last-login';
-import type { SocialLoginResult } from '@/lib/login-conflict';
+import { isLoginConflict, type LoginConflict, type SocialLoginResult } from '@/lib/login-conflict';
 import { i18n } from '@/i18n';
 
 // 409 안내(LoginConflict)도 결과에 포함 — 계측은 취소만 보고 나머지는 그대로 화면에 넘긴다.
@@ -46,6 +46,7 @@ export default function Login() {
   // 진입이면 사용자가 다시 누르지 않아도 나머지 절반(카카오: 코드 교환, 구글: 프래그먼트의
   // id token → 서버)을 이어서 끝낸다. 네이티브는 has*Redirect가 항상 false라 아무 일도 안 한다.
   const [resumeError, setResumeError] = useState<string | null>(null);
+  const [redirectConflict, setRedirectConflict] = useState<LoginConflict | null>(null);
   // 복귀 교환이 도는 동안 화면을 잠근다 — 화면의 submitting은 화면 안 탭만 알아서,
   // 이 값이 없으면 교환 중에 누른 소셜 버튼이 두 번째 시도를 시작한다.
   const [resuming, setResuming] = useState(false);
@@ -60,6 +61,7 @@ export default function Login() {
       setResuming(false);
       if (result === 'ok') router.replace('/');
       else if (result === 'cancelled') track('login_cancel', { provider });
+      else if (isLoginConflict(result)) setRedirectConflict(result);
       else {
         const base = i18n.t(
           provider === 'kakao' ? 'member.login.kakaoFailed' : 'member.login.googleFailed',
@@ -89,6 +91,7 @@ export default function Login() {
     () => ({
       google: tracked('google', loginWithGoogle),
       kakao: tracked('kakao', loginWithKakao),
+      otherKakao: tracked('kakao', () => loginWithKakao({ switchAccount: true })),
       apple: tracked('apple', loginWithApple),
     }),
     [loginWithGoogle, loginWithKakao, loginWithApple],
@@ -100,9 +103,12 @@ export default function Login() {
         onLogin={login}
         onGoogleLogin={social.google}
         onKakaoLogin={social.kakao}
+        onOtherKakaoLogin={social.otherKakao}
         onAppleLogin={social.apple}
         lastLoginProvider={lastProvider}
         initialError={resumeError}
+        redirectConflict={redirectConflict}
+        onDismissRedirectConflict={() => setRedirectConflict(null)}
         busy={resuming}
         // 실패 코드를 문구에 덧붙인다 (#959) — 배포본 장애는 재현이 안 돼
         // 테스터가 보내주는 이 값이 유일한 단서다.

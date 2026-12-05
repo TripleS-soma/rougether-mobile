@@ -54,6 +54,7 @@
       "findPassword": "Forgot password",
       "loggingIn": "Signing in...",
       "login": "Sign in",
+      "otherKakaoAccount": "Sign in with another Kakao Account",
       "socialDivider": "Quick sign-in",
       "startWith": "Continue with {{label}}",
       "startWithA11y": "Continue with {{label}}",
