@@ -51,6 +51,7 @@ export type LoginScreenProps = {
   onGoogleLogin?: () => Promise<SocialLoginResult>;
   /** 카카오 로그인 (#489 소셜 2차) — 시맨틱은 onGoogleLogin과 동일. */
   onKakaoLogin?: () => Promise<SocialLoginResult>;
+  onOtherKakaoLogin?: () => Promise<SocialLoginResult>;
   /** 애플 로그인 (#489 소셜 3차) — iOS 전용 버튼(다른 플랫폼에선 숨김). */
   onAppleLogin?: () => Promise<SocialLoginResult>;
   /**
@@ -68,6 +69,8 @@ export type LoginScreenProps = {
    * 값이 바뀔 때마다 에러 영역에 반영된다 — 사용자의 다음 시도는 지운다.
    */
   initialError?: string | null;
+  redirectConflict?: LoginConflict | null;
+  onDismissRedirectConflict?: () => void;
   /**
    * 화면 밖에서 진행 중인 로그인 시도(웹 카카오 리다이렉트 복귀의 코드 교환 등).
    * true인 동안 화면의 `submitting`과 같이 취급해 버튼이 잠긴다 — 아니면 교환
@@ -89,9 +92,12 @@ export function LoginScreen({
   onLogin,
   onGoogleLogin,
   onKakaoLogin,
+  onOtherKakaoLogin,
   onAppleLogin,
   lastLoginProvider,
   initialError,
+  redirectConflict,
+  onDismissRedirectConflict,
   busy,
   describeSocialFailure,
 }: LoginScreenProps) {
@@ -112,7 +118,12 @@ export function LoginScreen({
     if (initialError) setError(initialError);
   }, [initialError]);
   // 같은 이메일 타 provider 계정 안내(서버 409) — 다이얼로그가 열려 있는 동안의 선택지.
-  const [conflict, setConflict] = useState<LoginConflict | null>(null);
+  const [localConflict, setConflict] = useState<LoginConflict | null>(null);
+  const conflict = redirectConflict ?? localConflict;
+  function dismissConflict() {
+    if (redirectConflict) onDismissRedirectConflict?.();
+    setConflict(null);
+  }
   const { show: toast } = useToast();
 
   // Dev-login: password is a formality; empty userId(email 칸) = new account.
@@ -177,14 +188,14 @@ export function LoginScreen({
   };
   const loginWithExisting = (provider: SocialProvider) => {
     pendingProviderRef.current = provider;
-    setConflict(null);
+    dismissConflict();
     setTimeout(startPendingLogin, Platform.OS === 'ios' ? MODAL_DISMISS_FALLBACK_MS : 0);
   };
   // [새 계정으로 계속] — 같은 자격증명으로 allowNewAccount 재요청.
   const continueAsNew = async () => {
     if (!conflict || submitting) return;
     const pending = conflict;
-    setConflict(null);
+    dismissConflict();
     setSubmitting(true);
     setError(null);
     const result = await pending.continueAsNew();
@@ -353,6 +364,17 @@ export function LoginScreen({
               onPress={onGoogleLogin ? submitGoogle : notReady}
               recent={lastLoginProvider === 'google'}
             />
+            {onOtherKakaoLogin ? (
+              <Pressable
+                accessibilityRole="button"
+                disabled={submitting}
+                onPress={() => submitSocial(onOtherKakaoLogin, tr('member.login.kakaoFailed'))}
+                style={({ pressed }) => [styles.switchAccount, pressed && pressedStyle('dim', t)]}>
+                <Text style={[Typography.label, { color: t.primaryText }]}>
+                  {tr('member.login.otherKakaoAccount')}
+                </Text>
+              </Pressable>
+            ) : null}
           </View>
 
           {/* 이메일 가입 잠정 제외 — 소셜 로그인만 제공. 이메일 가입을
@@ -373,7 +395,7 @@ export function LoginScreen({
         providers={conflict?.providers ?? []}
         onLoginWith={loginWithExisting}
         onContinueAsNew={() => void continueAsNew()}
-        onDismiss={() => setConflict(null)}
+        onDismiss={dismissConflict}
         onClosed={startPendingLogin}
       />
     </View>
@@ -558,6 +580,7 @@ const styles = StyleSheet.create({
   social: {
     gap: Spacing.two,
   },
+  switchAccount: { alignItems: 'center', paddingVertical: Spacing.three },
   socialCard: {
     flexDirection: 'row',
     alignItems: 'center',

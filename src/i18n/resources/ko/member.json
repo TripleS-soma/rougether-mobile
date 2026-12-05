@@ -54,6 +54,7 @@
       "findPassword": "비밀번호 찾기",
       "loggingIn": "로그인 중...",
       "login": "로그인",
+      "otherKakaoAccount": "다른 카카오계정으로 로그인",
       "socialDivider": "간편 로그인",
       "startWith": "{{label}}로 시작하기",
       "startWithA11y": "{{label}}로 시작",

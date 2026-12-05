@@ -24,10 +24,12 @@ function ensureInitialized() {
  * - 사용자가 취소하면 null (에러 아님 — 조용히 로그인 화면 유지).
  * - 그 외 실패는 throw — 호출부가 실패 문구를 띄운다.
  */
-export async function getKakaoAccessToken(): Promise<string | null> {
+export async function getKakaoAccessToken({ switchAccount = false } = {}): Promise<string | null> {
   ensureInitialized();
   try {
-    const token = await kakaoNativeLogin();
+    const token = await kakaoNativeLogin(
+      switchAccount ? { useKakaoAccountLogin: true, prompts: ['Login'] } : undefined,
+    );
     if (!token.accessToken) throw new Error('no accessToken in Kakao login response');
     return token.accessToken;
   } catch (err) {

@@ -73,7 +73,7 @@ async function exchangeCode(code: string): Promise<string> {
  * - 사용자가 동의 화면에서 취소하면 null (에러 아님 — 조용히 로그인 화면 유지).
  * - 키 미설정·state 불일치·교환 실패는 throw — 호출부가 실패 문구를 띄운다.
  */
-export async function getKakaoAccessToken(): Promise<string | null> {
+export async function getKakaoAccessToken({ switchAccount = false } = {}): Promise<string | null> {
   const state = readState();
   const back = parseKakaoRedirect(window.location.search, state);
   if (back) {
@@ -92,7 +92,12 @@ export async function getKakaoAccessToken(): Promise<string | null> {
   const fresh = createState();
   window.sessionStorage.setItem(STATE_KEY, fresh);
   window.location.assign(
-    buildKakaoAuthorizeUrl({ restApiKey: REST_API_KEY, redirectUri: redirectUri(), state: fresh }),
+    buildKakaoAuthorizeUrl({
+      restApiKey: REST_API_KEY,
+      redirectUri: redirectUri(),
+      state: fresh,
+      switchAccount,
+    }),
   );
   return new Promise<string | null>(() => {
     // 페이지가 kauth로 떠나므로 여기서 끝나지 않는다.

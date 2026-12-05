@@ -22,6 +22,7 @@ export function buildKakaoAuthorizeUrl(params: {
   restApiKey: string;
   redirectUri: string;
   state: string;
+  switchAccount?: boolean;
 }): string {
   const q = new URLSearchParams({
     client_id: params.restApiKey,
@@ -29,6 +30,7 @@ export function buildKakaoAuthorizeUrl(params: {
     response_type: 'code',
     state: params.state,
   });
+  if (params.switchAccount) q.set('prompt', 'login');
   return `${KAKAO_AUTHORIZE_URL}?${q.toString()}`;
 }
 
