@@ -1,5 +1,13 @@
 {
   "app": {
+    "startupUpdate": {
+      "checking": "Checking for updates…",
+      "downloading": "Downloading update…",
+      "opening": "Opening the new version…",
+      "failed": "Could not apply the update. Check your connection and try again.",
+      "retry": "Try again",
+      "skip": "Not now"
+    },
     "currency": {
       "coin": "Coins",
       "diamond": "Diamonds",
