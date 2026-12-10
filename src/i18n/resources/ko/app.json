@@ -1,5 +1,12 @@
 {
   "app": {
+    "startupUpdate": {
+      "checking": "업데이트 확인 중…",
+      "downloading": "업데이트 다운로드 중…",
+      "opening": "새 버전을 여는 중…",
+      "failed": "업데이트를 적용하지 못했어요. 연결을 확인한 뒤 다시 시도해 주세요.",
+      "retry": "다시 시도"
+    },
     "currency": {
       "coin": "코인",
       "diamond": "다이아",
