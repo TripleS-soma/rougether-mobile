@@ -134,6 +134,27 @@ describe.each(['ios', 'android'] as const)('%s 콜드 스타트', (os) => {
     expect(ui.queryByText('홈')).toBeNull();
   });
 
+  it('다운로드 실패 시 나중에 하기를 누르면 지금 버전으로 들어가고 재시작하지 않는다', async () => {
+    simulate({ downloadError: new Error('download') });
+    const ui = await render(app());
+    await fireEvent.press(await ui.findByText('나중에 하기'));
+    expect(ui.getByText('홈')).toBeTruthy();
+    simulate({ isUpdatePending: true });
+    await ui.rerender(app());
+    expect(ui.getByText('홈')).toBeTruthy();
+    expect(fetchUpdate).not.toHaveBeenCalled();
+    expect(reload).not.toHaveBeenCalled();
+  });
+
+  it('재시작 실패 시에도 나중에 하기로 지금 버전에 들어갈 수 있다', async () => {
+    simulate({ isUpdatePending: true });
+    reload.mockRejectedValueOnce(new Error('reload'));
+    const ui = await render(app());
+    await fireEvent.press(await ui.findByText('나중에 하기'));
+    expect(ui.getByText('홈')).toBeTruthy();
+    expect(reload).toHaveBeenCalledTimes(1);
+  });
+
   it('재시작 실패 시 자동 반복하지 않고 저장된 업데이트로 다시 시도한다', async () => {
     simulate({ isUpdatePending: true });
     reload.mockRejectedValueOnce(new Error('reload'));

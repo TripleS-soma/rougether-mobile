@@ -124,14 +124,26 @@ function NativeUpdateGate({ children }: Props) {
         {tr(`app.startupUpdate.${message}`)}
       </Text>
       {showRetry && (
-        <Pressable
-          accessibilityRole="button"
-          onPress={applyUpdate}
-          style={[styles.button, { backgroundColor: t.primary }]}>
-          <Text style={[Typography.label, { color: t.onPrimary }]}>
-            {tr('app.startupUpdate.retry')}
-          </Text>
-        </Pressable>
+        <>
+          <Pressable
+            accessibilityRole="button"
+            onPress={applyUpdate}
+            style={[styles.button, { backgroundColor: t.primary }]}>
+            <Text style={[Typography.label, { color: t.onPrimary }]}>
+              {tr('app.startupUpdate.retry')}
+            </Text>
+          </Pressable>
+          {/* 업데이트가 계속 실패해도 앱이 잠기지 않게 지금 버전으로 들어갈 길을 둔다.
+              받지 못한 업데이트는 다음 실행 때 다시 확인한다. */}
+          <Pressable
+            accessibilityRole="button"
+            onPress={() => setReleased(true)}
+            style={styles.button}>
+            <Text style={[Typography.label, { color: t.primaryText }]}>
+              {tr('app.startupUpdate.skip')}
+            </Text>
+          </Pressable>
+        </>
       )}
     </View>
   );
