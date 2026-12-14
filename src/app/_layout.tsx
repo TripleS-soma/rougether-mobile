@@ -12,6 +12,7 @@ import { initialWindowMetrics, SafeAreaProvider } from 'react-native-safe-area-c
 import { AppErrorBoundary } from '@/components/app/app-error-boundary';
 import { AppFrame } from '@/components/app/app-frame';
 import { AppIconSync } from '@/components/app/app-icon-sync';
+import { StartupUpdateGate } from '@/components/app/startup-update-gate';
 import { AppVersionGate } from '@/components/app/app-version-gate';
 import { PreferencesSync } from '@/components/app/preferences-sync';
 import { notifyAppForegroundInteraction } from '@/lib/app-icon-events';
@@ -134,4 +135,12 @@ function RootLayout() {
 const styles = StyleSheet.create({ root: { flex: 1 } });
 
 // 루트 래핑 (#1376) — 터치 브레드크럼·앱 시작 추적 등 SDK의 루트 계측을 붙인다.
-export default Sentry.wrap(RootLayout);
+function AppStartup() {
+  return (
+    <StartupUpdateGate>
+      <RootLayout />
+    </StartupUpdateGate>
+  );
+}
+
+export default Sentry.wrap(AppStartup);
