@@ -10,6 +10,7 @@ import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { initialWindowMetrics, SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { AppErrorBoundary } from '@/components/app/app-error-boundary';
+import { MaintenanceGate } from '@/components/app/maintenance-gate';
 import { AppFrame } from '@/components/app/app-frame';
 import { AppIconSync } from '@/components/app/app-icon-sync';
 import { AppVersionGate } from '@/components/app/app-version-gate';
@@ -110,16 +111,18 @@ function RootLayout() {
                   <NavigationTheme>
                     <AnimatedSplashOverlay />
                     {/* 웹 데스크톱: 중앙 480px 컬럼. 네이티브는 그대로 통과. */}
-                    <AppFrame>
-                      {/* 렌더 예외 → 복구 화면 + Sentry (#1376). 토큰·문구를 쓰도록 프로바이더 안쪽. */}
-                      <AppErrorBoundary>
-                        {/* 구버전 설치본에 스토어 업데이트 안내 (#1572) — 로그인
+                    <MaintenanceGate>
+                      <AppFrame>
+                        {/* 렌더 예외 → 복구 화면 + Sentry (#1376). 토큰·문구를 쓰도록 프로바이더 안쪽. */}
+                        <AppErrorBoundary>
+                          {/* 구버전 설치본에 스토어 업데이트 안내 (#1572) — 로그인
                             화면까지 덮도록 내비게이터 바깥. */}
-                        <AppVersionGate>
-                          <Stack screenOptions={{ headerShown: false }} />
-                        </AppVersionGate>
-                      </AppErrorBoundary>
-                    </AppFrame>
+                          <AppVersionGate>
+                            <Stack screenOptions={{ headerShown: false }} />
+                          </AppVersionGate>
+                        </AppErrorBoundary>
+                      </AppFrame>
+                    </MaintenanceGate>
                   </NavigationTheme>
                 </ToastProvider>
               </BrandThemeProvider>
