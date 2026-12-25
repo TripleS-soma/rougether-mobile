@@ -34,6 +34,9 @@ describe('useFriendRoom', () => {
             animations: { idle: 'characters/otter/animations/idle.webp' },
           },
           streak: { currentCount: 5 },
+          placements: [
+            { assetKey: 'items/snowy-christmas-202611/furniture/christmas-tree-animated-v1.webp' },
+          ],
           slots: [
             { slotType: 'bottomLeft', userItemId: 777, assetKey: 'items/a/bed.png' },
             { slotType: 'wallpaper', userItemId: 778, assetKey: 'items/a/wp.png' },
@@ -81,7 +84,12 @@ describe('useFriendRoom', () => {
       wallpaperId: '9',
       floorId: null,
       backgroundId: null,
-      placements: [],
+      placements: [
+        expect.objectContaining({
+          furnitureId:
+            'room-art:items/snowy-christmas-202611/furniture/christmas-tree-animated-v1.webp',
+        }),
+      ],
     });
     expect(friendRoom.routines).toHaveLength(2);
     expect(friendRoom.routines[0]).toMatchObject({ id: '3', completed: true });

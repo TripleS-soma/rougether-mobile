@@ -24,6 +24,7 @@ import { CHARACTER_OPTIONS, type CharacterId, DEFAULT_CHARACTER_ID } from '@/con
 import { Radius } from '@/constants/theme';
 import { useTokens } from '@/hooks/use-tokens';
 import { useT } from '@/i18n';
+import { roomArtKey } from '@/resources/room-art';
 import { assetSource, isCdnKey } from '@/resources/asset';
 import {
   DEFAULT_WALLPAPER_COLOR,
@@ -35,7 +36,21 @@ import {
   type Wallpaper,
 } from '@/resources/furniture';
 
-/** 자유 배치 아이템의 기본 폭 — 방 폭 대비 비율. */
+type SurfaceArt = Pick<Wallpaper, 'name' | 'color' | 'assetKey'>;
+
+function useSurfaceArt(
+  list: Wallpaper[],
+  id: string | null | undefined,
+  name: string,
+): SurfaceArt | undefined {
+  return useMemo(() => {
+    if (!id) return undefined;
+    const assetKey = roomArtKey(id);
+    return assetKey
+      ? { assetKey, name, color: DEFAULT_WALLPAPER_COLOR }
+      : list.find((item) => item.id === id);
+  }, [list, id, name]);
+}
 
 /**
  * Region a decor-mode tap can target — 표면 밴드 2종뿐이다 (#925).
@@ -221,18 +236,11 @@ export const Room = memo(function Room({
   // 카탈로그 조회·배치 정렬은 방 하나만 보면 싸지만, 집 화면은 좌석 8~12칸이
   // 동시에 살아 있고 핀치 줌·좌석 드래그가 매 프레임 전 좌석을 다시 그린다.
   // (#775가 좌석에 memo 경계를 세운 뒤 Room 내부에 남아 있던 비용.)
-  const wallpaper = useMemo(
-    () => wallpapers.find((w) => w.id === wallpaperId) ?? wallpapers[0],
-    [wallpapers, wallpaperId],
-  );
-  const floor = useMemo(
-    () => (floorId ? floors.find((f) => f.id === floorId) : undefined),
-    [floors, floorId],
-  );
-  const background = useMemo(
-    () => (backgroundId ? backgrounds.find((b) => b.id === backgroundId) : undefined),
-    [backgrounds, backgroundId],
-  );
+  const wallpaper =
+    useSurfaceArt(wallpapers, wallpaperId, tr('roomShop.decor.tab.wallpaper')) ?? wallpapers[0];
+  const floor = useSurfaceArt(floors, floorId, tr('roomShop.decor.tab.floor'));
+  const background = useSurfaceArt(backgrounds, backgroundId, tr('roomShop.decor.tab.background'));
+  const furnitureLabel = tr('roomShop.decor.tab.furniture');
   const character = useMemo(
     () => CHARACTER_OPTIONS.find((c) => c.id === characterId) ?? CHARACTER_OPTIONS[0],
     [characterId],
@@ -249,7 +257,10 @@ export const Room = memo(function Room({
     return [...placements]
       .sort((a, b) => a.z - b.z)
       .flatMap((p) => {
-        const item = byId.get(p.furnitureId);
+        const assetKey = roomArtKey(p.furnitureId);
+        const item = assetKey
+          ? { id: p.furnitureId, name: furnitureLabel, category: '가구' as const, assetKey }
+          : byId.get(p.furnitureId);
         if (!item) return [];
         const transforms = [
           ...(p.scale != null && p.scale !== 1 ? [{ scale: p.scale }] : []),
@@ -268,7 +279,7 @@ export const Room = memo(function Room({
           },
         ];
       });
-  }, [placements, furniture]);
+  }, [placements, furniture, furnitureLabel]);
 
   return (
     <View
@@ -478,10 +489,12 @@ export const RoomBackdrop = memo(function RoomBackdrop({
   wallpapers = WALLPAPERS,
   floors = [],
 }: RoomBackdropProps) {
-  const wallpaper = wallpapers.find((w) => w.id === wallpaperId) ?? wallpapers[0];
-  const floor = floorId ? floors.find((f) => f.id === floorId) : undefined;
+  const tr = useT();
+  const wallpaper =
+    useSurfaceArt(wallpapers, wallpaperId, tr('roomShop.decor.tab.wallpaper')) ?? wallpapers[0];
+  const floor = useSurfaceArt(floors, floorId, tr('roomShop.decor.tab.floor'));
   const wallColor = wallpaper?.color ?? DEFAULT_WALLPAPER_COLOR;
-  const band = (item: Wallpaper | undefined, style: ImageStyle, testID: string) =>
+  const band = (item: SurfaceArt | undefined, style: ImageStyle, testID: string) =>
     item && isCdnKey(item.assetKey) ? (
       <Image
         testID={testID}
