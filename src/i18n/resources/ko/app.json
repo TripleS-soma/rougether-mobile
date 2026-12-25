@@ -1,5 +1,12 @@
 {
   "app": {
+    "maintenance": {
+      "notice": "점검 예정",
+      "title": "지금은 서비스 점검 중이에요",
+      "auto": "점검이 끝나면 이 화면이 자동으로 닫혀요.",
+      "retry": "다시 확인하기",
+      "checking": "확인 중…"
+    },
     "currency": {
       "coin": "코인",
       "diamond": "다이아",
