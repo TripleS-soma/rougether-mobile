@@ -31,6 +31,7 @@ describe('useMemberRoomPreviews', () => {
       if (url.endsWith('/members/42/room')) {
         return res({
           character: { characterId: 1, code: 'otter' },
+          placements: [{ assetKey: 'items/pepero-day-20261111/furniture/wish-observatory-v1.png' }],
           slots: [
             { slotType: 'bottomLeft', userItemId: 777, assetKey: 'items/a/bed.png' },
             { slotType: 'wallpaper', userItemId: 778, assetKey: 'items/a/wp.png' },
@@ -48,6 +49,9 @@ describe('useMemberRoomPreviews', () => {
     expect(Object.keys(result.current.previews)).toEqual(['42']);
     expect(result.current.previews[42]).toMatchObject({
       wallpaperId: '9',
+      placements: [
+        { furnitureId: 'room-art:items/pepero-day-20261111/furniture/wish-observatory-v1.png' },
+      ],
       characterId: 'otter',
     });
   });

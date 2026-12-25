@@ -1,6 +1,8 @@
 import {
   characterIdFromCode,
   fromFriendRoomSlots,
+  fromRoomPlacements,
+  toLayoutPlacements,
   fromRoomSlots,
   toUserItemMap,
 } from '@/api/adapters/room';
@@ -60,7 +62,7 @@ describe('API adapters — room placement', () => {
     });
 
     // A friend's slots carry their (unknown) userItemIds — resolution goes by
-    // assetKey instead; keys missing from the catalogue are skipped.
+    // assetKey instead; positioned slots are ignored.
     const friend = fromFriendRoomSlots(
       [
         { slotType: 'bottomLeft', userItemId: 777, assetKey: 'items/a/bed.png' },
@@ -82,5 +84,52 @@ describe('API adapters — room placement', () => {
     expect(characterIdFromCode('cat')).toBe('cat');
     expect(characterIdFromCode('unknown-code')).toBeUndefined();
     expect(characterIdFromCode(undefined)).toBeUndefined();
+  });
+});
+
+describe('방문자 전용 이미지', () => {
+  const cat = { furniture: [], wallpapers: [], floors: [], backgrounds: [], ownedIds: [] };
+  const assetKey = 'items/pepero-day-20261111/furniture/wish-observatory-v1.png';
+  it('방문 시 배치 변환값을 보존하고 내 방 편집·저장에서는 제외한다', () => {
+    const wire = [
+      {
+        assetKey,
+        userItemId: 4,
+        positionX: 0.2,
+        positionY: 0.7,
+        zIndex: 3,
+        scale: 1.2,
+        rotationDeg: 15,
+        flipped: true,
+      },
+    ];
+    const placed = fromRoomPlacements(wire, cat);
+    expect(placed).toEqual([
+      {
+        furnitureId: 'room-art:' + assetKey,
+        x: 0.2,
+        y: 0.7,
+        z: 3,
+        scale: 1.2,
+        rotationDeg: 15,
+        flipped: true,
+      },
+    ]);
+    expect(fromRoomPlacements(wire, cat, new Map())).toEqual([]);
+    expect(toLayoutPlacements(placed, new Map())).toEqual([]);
+    expect(cat.furniture).toEqual([]);
+  });
+  it.each([
+    '',
+    'private/furniture-generation/input.png',
+    'https://example.org/a.png',
+    'items/../private/input.png',
+    'items/a/%2e%2e/a.png',
+    'items/a/a.png?token=x',
+  ])('공개 아이템 경로가 아니면 무시한다 %s', (key) => {
+    expect(fromRoomPlacements([{ assetKey: key }], cat)).toEqual([]);
+    expect(
+      fromFriendRoomSlots([{ slotType: 'wallpaper', assetKey: key }], cat).wallpaperId,
+    ).toBeNull();
   });
 });

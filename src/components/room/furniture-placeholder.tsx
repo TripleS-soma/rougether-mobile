@@ -10,7 +10,7 @@ import { assetSource, isCdnKey } from '@/resources/asset';
 import { CATEGORY_COLORS, type FurnitureItem } from '@/resources/furniture';
 
 export type FurniturePlaceholderProps = {
-  item: FurnitureItem;
+  item: Pick<FurnitureItem, 'id' | 'assetKey' | 'name' | 'category'>;
   /** Show the Korean name inside the tile (off when a caption sits below it). */
   showName?: boolean;
   style?: StyleProp<ViewStyle>;
