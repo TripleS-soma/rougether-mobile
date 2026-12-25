@@ -22,7 +22,7 @@ function seoul(ms: number) {
 export function MaintenanceGate({ children }: { children: ReactNode }) {
   const tr = useT();
   const t = useTokens();
-  const typography = useTypography();
+  const Typography = useTypography();
   const insets = useSafeAreaInsets();
   const schedule = useSyncExternalStore(subscribeMaintenance, getSchedule, () => null);
   const [, tick] = useState(0);
@@ -68,7 +68,7 @@ export function MaintenanceGate({ children }: { children: ReactNode }) {
     return () => clearTimeout(timer);
   }, [schedule, now]);
 
-  const range = schedule ? seoul(schedule.startAt) + ' – ' + seoul(schedule.endAt) + ' KST' : '';
+  const range = schedule ? seoul(schedule.startAt) + ' - ' + seoul(schedule.endAt) + ' KST' : '';
   return (
     <>
       {banner && schedule ? (
@@ -80,12 +80,12 @@ export function MaintenanceGate({ children }: { children: ReactNode }) {
             styles.banner,
             { backgroundColor: t.primary, paddingTop: insets.top + Spacing.two },
           ]}>
-          <Text style={[typography.supporting, { color: t.primaryText }]}>
+          <Text style={[Typography.supporting, { color: t.primaryText }]}>
             {tr('app.maintenance.notice')} · {range}
           </Text>
           <Text
             numberOfLines={expanded ? undefined : 2}
-            style={[typography.body, { color: t.primaryText }]}>
+            style={[Typography.body, { color: t.primaryText }]}>
             {schedule.message}
           </Text>
         </Pressable>
@@ -104,12 +104,12 @@ export function MaintenanceGate({ children }: { children: ReactNode }) {
               styles.screen,
               { paddingTop: insets.top + Spacing.six, paddingBottom: insets.bottom + Spacing.six },
             ]}>
-            <Text accessibilityRole="header" style={[typography.h2, { color: t.text }]}>
+            <Text accessibilityRole="header" style={[Typography.h2, { color: t.text }]}>
               {tr('app.maintenance.title')}
             </Text>
-            <Text style={[typography.body, { color: t.text }]}>{schedule.message}</Text>
-            <Text style={[typography.supporting, { color: t.textMuted }]}>{range}</Text>
-            <Text style={[typography.supporting, { color: t.textMuted }]}>
+            <Text style={[Typography.body, { color: t.text }]}>{schedule.message}</Text>
+            <Text style={[Typography.supporting, { color: t.textMuted }]}>{range}</Text>
+            <Text style={[Typography.supporting, { color: t.textMuted }]}>
               {tr('app.maintenance.auto')}
             </Text>
             <Button
