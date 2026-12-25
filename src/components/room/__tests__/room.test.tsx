@@ -2,6 +2,8 @@ import { Image } from 'expo-image';
 import { fireEvent, render } from '@testing-library/react-native';
 import { StyleSheet } from 'react-native';
 
+import { fromRoomPlacements, fromFriendRoomSlots } from '@/api/adapters/room';
+import { assetSource } from '@/resources/asset';
 import { Room } from '@/components/room/room';
 
 describe('Room', () => {
@@ -290,4 +292,34 @@ describe('Room 디코딩 해상도 (성능 장부 M2)', () => {
     expect(flags.length).toBeGreaterThan(0);
     expect(flags.every((v) => v === true)).toBe(true);
   });
+});
+
+it('방문자 카탈로그가 비어도 서버가 제공한 한정 가구·AI 결과물·표면을 CDN에서 그린다', async () => {
+  const cat = { furniture: [], wallpapers: [], floors: [], backgrounds: [], ownedIds: [] };
+  const keys = [
+    'items/snowy-christmas-202611/furniture/christmas-tree-animated-v1.webp',
+    'items/pepero-day-20261111/furniture/wish-observatory-v1.png',
+    'items/photo-furniture/furniture/job-id/result.png',
+  ];
+  const placements = fromRoomPlacements(
+    keys.map((assetKey) => ({ assetKey })),
+    cat,
+  );
+  const slots = ['wallpaper', 'floor', 'background'].map((slotType) => ({
+    slotType,
+    assetKey: 'items/winter/' + slotType + '/snow.png',
+  }));
+  const surfaces = fromFriendRoomSlots(slots, cat);
+  const ui = await render(
+    <Room
+      {...cat}
+      {...surfaces}
+      wallpaperId={surfaces.wallpaperId ?? undefined}
+      placements={placements}
+      characterId={null}
+    />,
+  );
+  const tree = JSON.stringify(ui.toJSON());
+  for (const key of [...keys, ...slots.map((s) => s.assetKey)])
+    expect(tree).toContain(assetSource(key).uri);
 });

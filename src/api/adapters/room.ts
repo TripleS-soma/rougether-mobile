@@ -1,4 +1,5 @@
 /** Room placement adapters (배치 저장) — slots, free placements, character code. */
+import { roomArtId } from '@/resources/room-art';
 import { CHARACTER_OPTIONS, type CharacterId } from '@/constants/characters';
 import { type PlacedFurniture } from '@/resources/furniture';
 import { type RoomPlacementSave, type RoomPlacementWire } from '@/api/rooms';
@@ -54,7 +55,7 @@ export function fromRoomSlots(
 /**
  * FREE_V1 방 조회의 placements → 자유 배치 모델 (#327). 내 방은 userItemMap으로,
  * 남의 방은 assetKey로 카탈로그 아이템을 찾는다(둘 다 시도). z 미지정은 배열
- * 순서를 따른다. 카탈로그에 없는 항목은 건너뛴다.
+ * 순서를 따른다. 방문 시에만 카탈로그 밖의 공개 이미지를 표시한다.
  */
 export function fromRoomPlacements(
   placements: RoomPlacementWire[],
@@ -66,11 +67,10 @@ export function fromRoomPlacements(
   const out: PlacedFurniture[] = [];
   for (const [i, p] of placements.entries()) {
     const byUid = p.userItemId != null ? itemByUserItem.get(p.userItemId) : undefined;
-    const byAsset = p.assetKey
-      ? cat.furniture.find((f) => f.assetKey === p.assetKey)?.id
-      : undefined;
-    const furnitureId = byUid ?? byAsset;
-    if (!furnitureId || !cat.furniture.some((f) => f.id === furnitureId)) continue;
+    const byAsset =
+      !byUid && p.assetKey ? cat.furniture.find((f) => f.assetKey === p.assetKey)?.id : undefined;
+    const furnitureId = byUid ?? byAsset ?? (userItemMap ? null : roomArtId(p.assetKey));
+    if (!furnitureId || (byUid && !cat.furniture.some((f) => f.id === byUid))) continue;
     out.push({
       furnitureId,
       x: p.positionX ?? 0.5,
@@ -110,7 +110,7 @@ export function toLayoutPlacements(
 /**
  * A friend's room slots → app placement. Their userItemIds mean nothing to us
  * (we only hold our own inventory), so items resolve by assetKey against the
- * shared catalogue instead. Entries without a catalogue match are skipped.
+ * shared catalogue first, then fall back to display-only room art.
  */
 export function fromFriendRoomSlots(
   slots: RoomSlotResponse[],
@@ -121,7 +121,7 @@ export function fromFriendRoomSlots(
   backgroundId: string | null;
 } {
   const byAsset = (list: { id: string; assetKey?: string }[], key: string) =>
-    list.find((i) => i.assetKey && i.assetKey === key)?.id ?? null;
+    list.find((i) => i.assetKey && i.assetKey === key)?.id ?? roomArtId(key);
   let wallpaperId: string | null = null;
   let floorId: string | null = null;
   let backgroundId: string | null = null;

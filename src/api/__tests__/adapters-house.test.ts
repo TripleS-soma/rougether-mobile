@@ -278,13 +278,15 @@ describe('API adapters — house', () => {
             slots: [{ slotType: 'wallpaper', assetKey: 'items/a/wp.png' }],
             placements: [
               { assetKey: 'items/a/bed.png', positionX: 0.4, positionY: 0.6, zIndex: 1 },
+              { assetKey: 'items/winter/tree.webp', positionX: 0.5, positionY: 0.7, zIndex: 2 },
             ],
           },
         },
       ],
     };
     const freeDetail = toHousePreviewDetail(freeWire, cat);
-    expect(freeDetail.rooms![0].placements).toHaveLength(1);
+    expect(freeDetail.rooms![0].placements).toHaveLength(2);
+    expect(freeDetail.rooms![0].placements![1].furnitureId).toBe('room-art:items/winter/tree.webp');
     expect(freeDetail.rooms![0].placements![0]).toMatchObject({ furnitureId: '2' });
 
     // 카탈로그가 없으면(상점 미로드) rooms를 만들지 않아 목업으로 폴백한다.
