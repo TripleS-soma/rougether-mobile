@@ -7,6 +7,13 @@
       "failed": "Could not apply the update. Check your connection and try again.",
       "retry": "Try again"
     },
+    "maintenance": {
+      "notice": "Scheduled maintenance",
+      "title": "Maintenance in progress",
+      "auto": "This screen will close automatically when maintenance ends.",
+      "retry": "Check again",
+      "checking": "Checking…"
+    },
     "currency": {
       "coin": "Coins",
       "diamond": "Diamonds",

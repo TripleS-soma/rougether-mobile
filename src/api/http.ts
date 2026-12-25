@@ -4,6 +4,7 @@
  * headers or handle token refresh — that lives in `client.ts`. Keeping this
  * dependency-free lets `auth.ts` use it without an import cycle.
  */
+import { activeMaintenance, refreshMaintenance } from '@/lib/maintenance';
 import { API_BASE } from './config';
 import { getRequestLanguage } from './request-language';
 
@@ -113,11 +114,25 @@ export async function rawRequest<T>(
     body = JSON.stringify(options.body);
   }
 
+  const maintenance = activeMaintenance();
+  if (maintenance && path !== '/health') {
+    throw new ApiError(
+      503,
+      method,
+      path,
+      JSON.stringify({
+        code: 'SERVICE_MAINTENANCE',
+        message: maintenance.message,
+      }),
+    );
+  }
   const res = await fetch(`${API_BASE}${path}`, { method, headers, body });
 
   if (!res.ok) {
     const text = await res.text().catch(() => undefined);
-    throw new ApiError(res.status, method, path, text);
+    const error = new ApiError(res.status, method, path, text);
+    if (res.status === 503 && error.code === 'SERVICE_MAINTENANCE') void refreshMaintenance();
+    throw error;
   }
 
   // 204 No Content and empty bodies resolve to undefined.
